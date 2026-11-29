@@ -281,9 +281,7 @@
     .modal-box { max-width:100%!important; width:100%!important; border-radius:20px 20px 0 0!important; max-height:calc(94vh - env(safe-area-inset-bottom,0px)); overflow:hidden; display:flex!important; flex-direction:column!important; }
     .modal-body { flex:1!important; overflow-y:auto!important; overflow-x:hidden!important; -webkit-overflow-scrolling:touch; min-height:0!important; max-height:none!important; padding:16px 14px 8px!important; }
     .form-act { flex-shrink:0!important; }
-    #presenti-scroll-wrapper { overflow-x:hidden; margin-bottom:8px; }
-    #presenti-scroll-wrapper > .presenti-header,
-    #presenti-scroll-wrapper > .presenti-list { min-width:0; width:100%; }
+    #presenti-scroll-wrapper { overflow-x:auto; margin-bottom:8px; }
     .riepilogo-grid { grid-template-columns:1fr!important; }
     .detail-grid { grid-template-columns:1fr!important; }
     .spesa-row { grid-template-columns:1fr 100px 36px!important; }
@@ -1341,11 +1339,12 @@ function toast(msg, tipo) {
       <div style="font-weight:800;color:var(--navy);font-size:15px;margin-bottom:4px">Riepilogo personalizzato</div>
       <div style="font-size:12px;color:var(--gray);margin-bottom:12px">Scegli il periodo: conta le presenze a prove, servizi e concerti con la percentuale, e quante volte ognuno ha aiutato a sistemare le attrezzature dei concerti.</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
-        <div><label class="lbl">Dal mese</label><input class="inp" type="month" id="rp-da"/></div>
-        <div><label class="lbl">Al mese</label><input class="inp" type="month" id="rp-a"/></div>
+        <div><label class="lbl">Dal mese</label><select class="inp" id="rp-da" style="text-transform:none" onchange="_rpSalvaMesi()"><option value="1">Gennaio</option><option value="2">Febbraio</option><option value="3">Marzo</option><option value="4">Aprile</option><option value="5">Maggio</option><option value="6">Giugno</option><option value="7">Luglio</option><option value="8">Agosto</option><option value="9">Settembre</option><option value="10">Ottobre</option><option value="11">Novembre</option><option value="12">Dicembre</option></select></div>
+        <div><label class="lbl">Al mese</label><select class="inp" id="rp-a" style="text-transform:none" onchange="_rpSalvaMesi()"><option value="1">Gennaio</option><option value="2">Febbraio</option><option value="3">Marzo</option><option value="4">Aprile</option><option value="5">Maggio</option><option value="6">Giugno</option><option value="7">Luglio</option><option value="8">Agosto</option><option value="9">Settembre</option><option value="10">Ottobre</option><option value="11">Novembre</option><option value="12" selected>Dicembre</option></select></div>
         <button class="btn-p" onclick="calcolaRiepilogoPersonalizzato()">Calcola</button>
         <button class="btn-s" onclick="stampaRiepilogoPersonalizzato()">Stampa</button>
       </div>
+      <div id="rp-filtri" style="display:none;gap:8px;flex-wrap:wrap;margin-top:14px"></div>
       <div id="rp-risultato" style="margin-top:14px"></div>
     </div>
     <div id="pres-riepilogo-content"></div>
@@ -2116,10 +2115,12 @@ function toast(msg, tipo) {
           <button class="btn-s" style="font-size:11px" onclick="deselTutti()">Deseleziona tutti</button>
         </div>
       </div>
+      <div id="presenti-scroll-wrapper" style="overflow-x:auto;-webkit-overflow-scrolling:touch">
       <div class="presenti-header">
         <span>✓</span><span>Nominativo</span><span>Strumento</span><span>Qualifica</span><span style="text-align:right">Paga</span>
       </div>
       <div class="presenti-list" id="s-presenti-list"></div>
+      </div>
       <div class="riepilogo" id="s-riepilogo" style="display:none">
         <div class="sec-label">Riepilogo Liquidazione</div>
         <div class="riepilogo-grid" id="s-riepilogo-content"></div>
@@ -6539,8 +6540,11 @@ function renderPresentiForm(){
     `<span>✓</span><span>Nominativo</span>${tipiCols}<span>Tipo</span><span>Paga</span><span>Quota</span>`;
   // Aggiorna grid-template-columns
   const nTipi = tempTipi.length;
-    const _gridTpl = `30px minmax(80px,2fr) ${nTipi>0?'repeat('+nTipi+',32px) ':''} 90px 62px 105px`;
+    const _gridTpl = `30px minmax(170px,2fr) ${nTipi>0?'repeat('+nTipi+',32px) ':''} 90px 62px 105px`;
   document.querySelector('.presenti-header').style.gridTemplateColumns = _gridTpl;
+  const _minW = (500+nTipi*38)+'px';
+  document.querySelector('.presenti-header').style.minWidth = _minW;
+  document.getElementById('s-presenti-list').style.minWidth = _minW;
   document.querySelector('.presenti-list').style.setProperty && null;
 
   // Per modifica: mostra solo componenti originali del servizio + quelli attuali non ancora presenti
@@ -6581,7 +6585,7 @@ function renderPresentiForm(){
     const quotaChecked = pres && (pEntry&&pEntry.quotaSociale>0);
     return `<div class="presenti-row ${cls}" style="display:grid;grid-template-columns:${gridCols};gap:5px;align-items:center">
       <input type="checkbox" ${pres?'checked':''} onchange="togglePresente(${c.id})" style="accent-color:var(--gold);width:17px;height:17px;cursor:pointer"/>
-      <div style="font-weight:${pres?700:400};color:${pres?'var(--navy)':'var(--gray)'};font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.cognome.toUpperCase())}<br>${esc(c.nome.toUpperCase())}</div>
+      <div style="font-weight:${pres?700:400};color:${pres?'var(--navy)':'var(--gray)'};font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.cognome.toUpperCase())} ${esc(c.nome.toUpperCase())}</div>
       ${tipiChecks}
       <div style="display:flex;justify-content:center">${pres?`<div style="display:flex;gap:4px;align-items:center">${c.strumento==='Direttore'?'<span style="padding:3px 8px;border-radius:20px;border:1px solid var(--red);background:var(--redbg);color:var(--red);font-size:10px;font-weight:700"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>':''}<button onclick="toggleAllievo(${c.id})" style="padding:3px 8px;border-radius:20px;border:1px solid ${all?'var(--purple)':'var(--green)'};background:${all?'var(--purplebg)':'var(--greenbg)'};color:${all?'var(--purple)':'var(--green)'};font-size:10px;font-weight:700;cursor:pointer">${all?'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>':'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'}</button></div>`:'<span style="font-size:11px;color:#ccc">—</span>'}</div>
       <div style="font-size:12px;color:${pres?'var(--navy)':'#ccc'};text-align:center">
@@ -11522,7 +11526,7 @@ async function avviaConnessione(){
       }
       await caricaDatiLeggero();
       avviaServiziDrive();
-      statoLogin('login');aggiornaStatoLogin();
+      mostraLogin();
       return;
     }catch(e){
       if(!gDriveToken){statoLogin('sync');return;}
@@ -11985,7 +11989,14 @@ window.apriImpostazioni=function(){
   const m=document.getElementById('modal-settings');if(!m)return;
   const ro=permessoImp()!=='edit';
   const corpo=m.querySelector('.modal-body');
-  if(corpo){if(ro)corpo.setAttribute('inert','');else corpo.removeAttribute('inert');corpo.style.opacity=ro?'.8':'';}
+  if(corpo){
+    corpo.removeAttribute('inert'); // inert bloccava anche lo scorrimento: ora si disabilitano solo i campi
+    corpo.querySelectorAll('input,select,textarea,button').forEach(el=>{
+      if(ro){ if(!el.disabled && !/closeModal/.test(el.getAttribute('onclick')||'')){el.disabled=true;el.dataset.roImp='1';} }
+      else if(el.dataset.roImp){el.disabled=false;delete el.dataset.roImp;}
+    });
+    corpo.style.opacity=ro?'.8':'';
+  }
   m.querySelectorAll('.form-act button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/salva|reset|ripristin/i.test(oc))b.style.display=ro?'none':'';});
 };
 const _salvaImpOrig=salvaImpostazioni;
@@ -12249,7 +12260,7 @@ async function avviaConnessione(){
       if(u===false)throw new Error('rete');
       await caricaDatiLeggero();
       avviaServiziDrive();
-      statoLogin('login');aggiornaStatoLogin();
+      mostraLogin();
       return;
     }catch(e){
       if(!gDriveToken){avviaCollegamentoAutomatico();return;}
@@ -12585,42 +12596,64 @@ function renderAllestimentoForm(){
 }
 
 /* ── 13. Riepilogo presenze personalizzato ───────────────────────────────── */
+var _rpFiltri={v:true,a:true,r:true};
 function _rpDati(){
-  const da=(document.getElementById('rp-da')||{}).value, a=(document.getElementById('rp-a')||{}).value;
-  if(!da||!a){ toast('Scegli il mese di inizio e quello di fine','warn'); return null; }
-  const [d0,d1]= da<=a ? [da,a] : [a,da];
-  const inR=iso=>!!iso && String(iso).slice(0,7)>=d0 && String(iso).slice(0,7)<=d1;
-  const prove=[]; Object.keys(presenze||{}).forEach(y=>((presenze[y]||{}).prove||[]).forEach(p=>{ if(inR(p.data)) prove.push(p); }));
+  const m0=Number((document.getElementById('rp-da')||{}).value), m1=Number((document.getElementById('rp-a')||{}).value);
+  if(!m0||!m1){ toast('Scegli il mese di inizio e quello di fine','warn'); return null; }
+  const anno=presAnnoSel;
+  const [a0,a1]= m0<=m1 ? [m0,m1] : [m1,m0];
+  const inR=iso=>{ if(!iso) return false; const t=String(iso); if(Number(t.slice(0,4))!==anno) return false; const m=Number(t.slice(5,7)); return m>=a0&&m<=a1; };
+  const prove=((presenze[anno]||{}).prove||[]).filter(p=>inR(p.data));
   const svs=[]; Object.keys(servizi||{}).forEach(y=>(servizi[y]||[]).forEach(sv=>{ const dd=(sv.dateMultiple&&sv.dateMultiple.length)?sv.dateMultiple:[sv.data]; if(dd.some(inR)) svs.push(sv); }));
   const conc=svs.filter(sv=>sv.concerto), serv=svs.filter(sv=>!sv.concerto);
   const presIn=(sv,id)=>(sv.presenti||[]).some(p=>p.componenteId===id);
-  const rows=[...componenti].filter(c=>c.strumento!=='Direttore').map(c=>({
-    c,
-    prove: prove.filter(p=>((p.presenti||{})[c.id]||(p.presenti||{})[String(c.id)])==='P').length,
-    serv: serv.filter(sv=>presIn(sv,c.id)).length,
-    conc: conc.filter(sv=>presIn(sv,c.id)).length,
-    allest: conc.filter(sv=>(sv.allestimento||[]).includes(c.id)).length,
-  }));
-  return {d0,d1,nProve:prove.length,nServ:serv.length,nConc:conc.length,rows};
+  const tot=prove.length+serv.length+conc.length;
+  const rows=[...componenti].filter(c=>c.strumento!=='Direttore').map(c=>{
+    const r={c,
+      prove: prove.filter(p=>((p.presenti||{})[c.id]||(p.presenti||{})[String(c.id)])==='P').length,
+      serv: serv.filter(sv=>presIn(sv,c.id)).length,
+      conc: conc.filter(sv=>presIn(sv,c.id)).length,
+      allest: conc.filter(sv=>(sv.allestimento||[]).includes(c.id)).length};
+    r.pct = tot? Math.round(100*(r.prove+r.serv+r.conc)/tot) : null;
+    r.fascia = r.pct===null ? null : (r.pct>=70?'v':(r.pct>=50?'a':'r'));
+    return r;
+  });
+  return {m0:a0,m1:a1,anno,nProve:prove.length,nServ:serv.length,nConc:conc.length,rows};
 }
 function _rpPct(x,t){ return t? Math.round(100*x/t)+'%' : '—'; }
-function _rpMese(ym){ const [y,m]=ym.split('-'); const n=['','Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre']; return n[Number(m)]+' '+y; }
+function _rpMese(m){ return ['','Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'][m]; }
+function _rpPallino(f){
+  const col={v:'#16a34a',a:'#f59e0b',r:'#dc2626'}[f]||'#cbd5e1';
+  return `<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${col};margin-right:7px;vertical-align:-1px;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span>`;
+}
 function _rpTabella(d, stampa){
   const th=stampa?'style="background:#16213e;color:#e2c06e;padding:6px 8px;font-size:9pt;text-align:center"':'style="text-align:center"';
   const td='style="text-align:center;padding:6px 8px"';
   const cella=(x,t)=>`<td ${td}><strong>${x}</strong>/${t} <span style="color:#64748b">(${_rpPct(x,t)})</span></td>`;
+  const righe=d.rows.filter(r=>r.fascia===null||_rpFiltri[r.fascia]);
   return `<table style="width:100%;border-collapse:collapse;${stampa?'font-family:Arial,sans-serif;font-size:9.5pt':''}">
-    <thead><tr><th ${stampa?th.replace('center','left'):''} style="text-align:left">Componente</th><th ${th}>Prove</th><th ${th}>Servizi</th><th ${th}>Concerti</th><th ${th}>Allestimento concerti</th></tr></thead>
-    <tbody>${d.rows.map((r,i)=>`<tr style="background:${i%2?'#f9f7f2':'#fff'}">
-      <td style="padding:6px 8px;font-weight:700">${esc(_nomeComp(r.c))}</td>
+    <thead><tr><th ${stampa?th.replace('center','left'):''} style="text-align:left">Componente</th><th ${th}>Totale</th><th ${th}>Prove</th><th ${th}>Servizi</th><th ${th}>Concerti</th><th ${th}>Allestimento concerti</th></tr></thead>
+    <tbody>${righe.map((r,i)=>`<tr style="background:${i%2?'#f9f7f2':'#fff'}">
+      <td style="padding:6px 8px;font-weight:700">${_rpPallino(r.fascia)}${esc(_nomeComp(r.c))}</td>
+      <td ${td}><strong>${r.pct===null?'—':r.pct+'%'}</strong></td>
       ${cella(r.prove,d.nProve)}${cella(r.serv,d.nServ)}${cella(r.conc,d.nConc)}
       <td ${td}><strong>${r.allest}</strong> su ${d.nConc} concert${d.nConc===1?'o':'i'}</td>
-    </tr>`).join('')}</tbody></table>`;
+    </tr>`).join('')||'<tr><td colspan="6" style="padding:14px;text-align:center;color:#64748b">Nessun componente con questi filtri</td></tr>'}</tbody></table>`;
 }
+function _rpPeriodo(d){ return d.m0===d.m1 ? _rpMese(d.m0)+' '+d.anno : _rpMese(d.m0)+' – '+_rpMese(d.m1)+' '+d.anno; }
+function _rpDisegnaFiltri(d){
+  const f=document.getElementById('rp-filtri'); if(!f) return;
+  const cnt={v:0,a:0,r:0}; d.rows.forEach(r=>{ if(r.fascia) cnt[r.fascia]++; });
+  const def=[['v','#16a34a','70% – 100%'],['a','#f59e0b','50% – 69%'],['r','#dc2626','Sotto il 50%']];
+  f.style.display='flex';
+  f.innerHTML=def.map(([k,col,t])=>`<button type="button" onclick="_rpToggle('${k}')" style="display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:700;border:2px solid ${col};background:${_rpFiltri[k]?col:'#fff'};color:${_rpFiltri[k]?'#fff':col}"><span style="width:10px;height:10px;border-radius:50%;background:${_rpFiltri[k]?'#fff':col}"></span>${t} (${cnt[k]})</button>`).join('');
+}
+function _rpToggle(k){ _rpFiltri[k]=!_rpFiltri[k]; calcolaRiepilogoPersonalizzato(); }
 function calcolaRiepilogoPersonalizzato(){
   const d=_rpDati(); if(!d) return;
   const el=document.getElementById('rp-risultato'); if(!el) return;
-  el.innerHTML=`<div style="font-size:12px;color:var(--gray);margin-bottom:10px">Periodo <strong>${_rpMese(d.d0)}</strong> — <strong>${_rpMese(d.d1)}</strong>: ${d.nProve} prov${d.nProve===1?'a':'e'}, ${d.nServ} serviz${d.nServ===1?'io':'i'}, ${d.nConc} concert${d.nConc===1?'o':'i'}.</div>`
+  _rpDisegnaFiltri(d);
+  el.innerHTML=`<div style="font-size:12px;color:var(--gray);margin-bottom:10px">Periodo <strong>${_rpPeriodo(d)}</strong>: ${d.nProve} prov${d.nProve===1?'a':'e'}, ${d.nServ} serviz${d.nServ===1?'io':'i'}, ${d.nConc} concert${d.nConc===1?'o':'i'}. La percentuale totale conta prove, servizi e concerti insieme.</div>`
     + `<div class="table-scroll">${_rpTabella(d,false)}</div>`;
 }
 function stampaRiepilogoPersonalizzato(){
@@ -12630,11 +12663,36 @@ function stampaRiepilogoPersonalizzato(){
   <style>@page{size:A4 portrait;margin:12mm}body{font-family:Arial,sans-serif;margin:0;color:#000}h1{font-size:14pt;color:#16213e;margin:0 0 2px;text-align:center}
   .sub{text-align:center;font-size:9pt;color:#64748b;margin-bottom:12px}td,th{border-bottom:1px solid #e2ddd4}</style></head><body>
   <h1>${esc(nomeAssoc)}</h1>
-  <div class="sub">Riepilogo presenze dal ${_rpMese(d.d0)} al ${_rpMese(d.d1)} — ${d.nProve} prov${d.nProve===1?'a':'e'}, ${d.nServ} serviz${d.nServ===1?'io':'i'}, ${d.nConc} concert${d.nConc===1?'o':'i'}</div>
+  <div class="sub">Riepilogo presenze ${_rpPeriodo(d)} — ${d.nProve} prov${d.nProve===1?'a':'e'}, ${d.nServ} serviz${d.nServ===1?'io':'i'}, ${d.nConc} concert${d.nConc===1?'o':'i'}</div>
   ${_rpTabella(d,true)}</body></html>`;
   const w=window.open('','_blank','width=900,height=800'); if(!w){ toast('Finestra di stampa bloccata','err'); return; }
   w.document.write(html); w.document.close(); w.onload=()=>{ w.focus(); w.print(); };
 }
+
+
+/* riepilogo personalizzato: mesi ricordati e ricalcolo automatico */
+function _rpSalvaMesi(){
+  try{localStorage.setItem('banda_rp_mesi',JSON.stringify({da:document.getElementById('rp-da').value,a:document.getElementById('rp-a').value}));}catch(e){}
+  calcolaRiepilogoPersonalizzato();
+}
+(function(){
+  const _orig=renderRiepilogoPresenze;
+  renderRiepilogoPresenze=function(){
+    const r=_orig.apply(this,arguments);
+    try{
+      const da=document.getElementById('rp-da'),a=document.getElementById('rp-a');
+      if(da&&a){
+        if(!da._rpRipristinato){
+          da._rpRipristinato=true;
+          let m=null;try{m=JSON.parse(localStorage.getItem('banda_rp_mesi')||'null');}catch(e){}
+          if(m&&m.da&&m.a){da.value=m.da;a.value=m.a;}
+        }
+        calcolaRiepilogoPersonalizzato();
+      }
+    }catch(e){}
+    return r;
+  };
+})();
 
 /* ── 8. Testo del comodato modificabile, con anteprima ───────────────────── */
 const COMODATO_TESTO_DEFAULT=`Oggetto: Comodato divise ed accessori.
