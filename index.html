@@ -623,7 +623,8 @@ tbody tr:hover td{background:color-mix(in srgb,var(--gold) 10%,var(--surface))!i
   .banner-agg-app{margin-left:304px}
   #header-top>div:nth-child(2) button#btn-mia-pw{font-size:0!important}
   #header-top>div:nth-child(2) button#btn-esci .esci-txt{display:none}
-  #header-top>div:nth-child(2) button#btn-mia-pw::before{content:"🔑";font-size:15px}
+  #header-top>div:nth-child(2) button#btn-mia-pw::before{content:none}
+  #header-top>div:nth-child(2) button#btn-mia-pw svg{width:16px!important;height:16px!important}
 }
 @media(min-width:901px) and (max-height:900px){
   #header{padding:14px 12px 12px!important}
@@ -738,9 +739,9 @@ function toast(msg, tipo) {
     <div class="welcome-title" id="welcome-title">Banda Musicale Città di Paceco</div>
     <div class="welcome-sub" id="welcome-sub">Gestione &amp; Amministrazione</div>
     <div class="welcome-btns">
-      <button class="btn-welcome-primary" onclick="welcomeNuovoFile()">🎵 Nuovo File</button>
+      <button class="btn-welcome-primary" onclick="welcomeNuovoFile()">Nuovo File</button>
       <input type="file" id="welcome-carica-file" accept=".json" style="display:none" onchange="welcomeCaricaFile(this)"/>
-      <button class="btn-welcome-secondary" onclick="apriFileJson(true)">📂 Carica File</button>
+      <button class="btn-welcome-secondary" onclick="apriFileJson(true)">Carica File</button>
     </div>
   </div>
 </div>
@@ -758,7 +759,7 @@ function toast(msg, tipo) {
         <div class="logo-sub" style="display:none" id="header-sub">Città di Paceco</div>
       </div>
     </div>
-    <button id="mob-extra-btn" onclick="toggleMobExtra()" title="Azioni">&#9881;&#65039;</button>
+    <button id="mob-extra-btn" onclick="toggleMobExtra()" title="Azioni"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
     <!-- Elementi hidden necessari al JS: input file + indicatore autosave + btn Drive nascosti -->
     <div style="display:none">
       <input type="file" id="carica-file" accept=".json" onchange="caricaDati(this)"/>
@@ -770,8 +771,8 @@ function toast(msg, tipo) {
   </div>
   <div id="user-bar" style="display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;padding:4px 12px">
     <span id="user-chip" style="font-size:11px;color:#c9a84c;font-weight:700;padding:0 4px"></span>
-    <button id="btn-utenti" onclick="apriGestioneUtenti()" style="display:none;padding:6px 10px;border-radius:6px;border:1px solid rgba(201,168,76,.5);background:transparent;color:#fff;font-family:Lato,sans-serif;font-size:11px;font-weight:700;cursor:pointer" title="Gestione utenti e permessi">👥 Utenti</button>
-    <button id="btn-mia-pw" onclick="apriCambioPassword()" style="padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.8);font-size:13px;cursor:pointer" title="Cambia la tua password">🔑</button>
+    <button id="btn-utenti" onclick="apriGestioneUtenti()" style="display:none;padding:6px 10px;border-radius:6px;border:1px solid rgba(201,168,76,.5);background:transparent;color:#fff;font-family:Lato,sans-serif;font-size:11px;font-weight:700;cursor:pointer" title="Gestione utenti e permessi">Utenti</button>
+    <button id="btn-mia-pw" onclick="apriCambioPassword()" style="padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.8);font-size:13px;cursor:pointer" title="Cambia la tua password"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M15 8l2 2"/></svg></button>
     <button id="btn-esci" onclick="esciUtente()" style="padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.8);font-family:Lato,sans-serif;font-size:11px;cursor:pointer" title="Esci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span class="esci-txt">Esci</span></button>
   </div>
   <!-- Riga 2: navigazione sempre visibile -->
@@ -793,15 +794,15 @@ function toast(msg, tipo) {
 <div id="mob-extra-overlay" onclick="closeMobExtra()"></div>
 <div id="mob-extra-panel">
   <button id="mob-extra-close" onclick="closeMobExtra()">&#10005;</button>
-  <div class="mep-title">&#9881;&#65039; Azioni</div>
-  <button data-solo-admin="1" onclick="apriFileJson();closeMobExtra()" style="padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">&#128194; Carica File JSON</button>
-  <button id="mob-btn-salva-json" data-solo-admin="1" onclick="salvaDati();closeMobExtra()" style="display:none;padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">&#128190; Salva File JSON</button>
-  <button data-solo-admin="1" onclick="openModal('modal-backup');closeMobExtra()" style="padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">&#128256; Backup / Ripristino</button>
-  <button onclick="apriImpostazioni();closeMobExtra()" style="padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">&#127912; Impostazioni</button>
+  <div class="mep-title">Azioni</div>
+  <button data-solo-admin="1" onclick="apriFileJson();closeMobExtra()" style="padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">Carica File JSON</button>
+  <button id="mob-btn-salva-json" data-solo-admin="1" onclick="salvaDati();closeMobExtra()" style="display:none;padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">Salva File JSON</button>
+  <button data-solo-admin="1" onclick="openModal('modal-backup');closeMobExtra()" style="padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">Backup / Ripristino</button>
+  <button onclick="apriImpostazioni();closeMobExtra()" style="padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">Impostazioni</button>
   <div style="border-top:1px solid rgba(201,168,76,.2);margin:6px 0;"></div>
-  <button id="mob-btn-gdrive" onclick="loginGDrive();closeMobExtra()" style="padding:12px 16px;border-radius:8px;border:1px solid rgba(66,133,244,.4);background:rgba(66,133,244,.12);color:#8ab4f8;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">&#128279; Google Drive: Connetti</button>
-  <button id="mob-btn-carica-drive" onclick="caricaDaDrive();closeMobExtra()" style="display:none;padding:12px 16px;border-radius:8px;border:1px solid rgba(66,133,244,.4);background:rgba(66,133,244,.12);color:#8ab4f8;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">&#128229; Carica da Drive</button>
-  <button id="mob-btn-salva-drive" onclick="salvaSuDrive();closeMobExtra()" style="display:none;padding:12px 16px;border-radius:8px;border:1px solid rgba(52,168,83,.4);background:rgba(52,168,83,.12);color:#86efac;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">&#128228; Salva su Drive</button>
+  <button id="mob-btn-gdrive" onclick="loginGDrive();closeMobExtra()" style="padding:12px 16px;border-radius:8px;border:1px solid rgba(66,133,244,.4);background:rgba(66,133,244,.12);color:#8ab4f8;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">Google Drive: Connetti</button>
+  <button id="mob-btn-carica-drive" onclick="caricaDaDrive();closeMobExtra()" style="display:none;padding:12px 16px;border-radius:8px;border:1px solid rgba(66,133,244,.4);background:rgba(66,133,244,.12);color:#8ab4f8;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">Carica da Drive</button>
+  <button id="mob-btn-salva-drive" onclick="salvaSuDrive();closeMobExtra()" style="display:none;padding:12px 16px;border-radius:8px;border:1px solid rgba(52,168,83,.4);background:rgba(52,168,83,.12);color:#86efac;font-family:Lato,sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left">Salva su Drive</button>
 </div>
 
 <!-- ═══ MOBILE BOTTOM NAVIGATION BAR ═══════════════════════════════════════ -->
@@ -832,7 +833,7 @@ function toast(msg, tipo) {
   <div id="dash-piramide" style="margin-bottom:6px"></div>
   <div id="dash-direttore" style="margin-bottom:22px"></div>
   <div class="card">
-    <div class="card-head"><span class="card-title">🎼 Servizi <span class="acc" id="dash-serv-titolo"></span></span></div>
+    <div class="card-head"><span class="card-title">Servizi <span class="acc" id="dash-serv-titolo"></span></span></div>
     <div class="table-scroll"><table><thead><tr><th>N°</th><th>Data</th><th>Servizio</th><th>Importo</th></tr></thead>
     <tbody id="dash-servizi"></tbody></table></div>
   </div>
@@ -845,14 +846,14 @@ function toast(msg, tipo) {
   <div class="page-title">Elenco Componenti</div>
   <div class="card">
     <div class="card-head">
-      <span class="card-title">🎷 <span class="acc">Componenti</span> — <span id="comp-count">0</span> iscritti</span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> <span class="acc">Componenti</span> — <span id="comp-count">0</span> iscritti</span>
       <div style="display:flex;gap:10px">
         <input class="inp" id="comp-search"  placeholder="Cerca…" style="width:160px;padding:7px 11px;font-size:12px" oninput="renderComponenti()"/>
         <input type="file" id="comp-import-file" accept=".xlsx,.xls,.csv" style="display:none" onchange="importaComponenti(this)"/>
-        <button onclick="scaricaModelloComponenti()" style="padding:7px 13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.85);font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">📋 Modello</button>
-        <button onclick="document.getElementById('comp-import-file').click()" style="padding:7px 13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.85);font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">📥 Importa</button>
-        <button onclick="apriEsportaComponenti()" style="padding:7px 13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.85);font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">📤 Esporta</button>
-        <button onclick="apriAggiornaTariffario()" style="padding:7px 13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.85);font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">🚗 ACI</button>
+        <button onclick="scaricaModelloComponenti()" style="padding:7px 13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.85);font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">Modello</button>
+        <button onclick="document.getElementById('comp-import-file').click()" style="padding:7px 13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.85);font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">Importa</button>
+        <button onclick="apriEsportaComponenti()" style="padding:7px 13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.85);font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">Esporta</button>
+        <button onclick="apriAggiornaTariffario()" style="padding:7px 13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.85);font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">ACI</button>
         <button class="btn-p" onclick="openCompForm(null)">+ Aggiungi</button>
       </div>
     </div>
@@ -880,9 +881,9 @@ function toast(msg, tipo) {
   <div class="kpi-grid" id="serv-kpi"></div>
   <div class="card">
     <div class="card-head">
-      <span class="card-title">🎼 <span class="acc">Servizi</span> <span id="serv-anno-label"></span> — <span id="serv-count">0</span> registrati</span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> <span class="acc">Servizi</span> <span id="serv-anno-label"></span> — <span id="serv-count">0</span> registrati</span>
       <div style="display:flex;gap:8px">
-        <button onclick="apriModalSchedaPresenze()" style="white-space:nowrap;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--goldl);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.03em">🖨️ Scheda Presenze</button>
+        <button onclick="apriModalSchedaPresenze()" style="white-space:nowrap;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--goldl);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.03em">Scheda Presenze</button>
         <button class="btn-p" onclick="openServForm(null)">+ Nuovo Servizio</button>
       </div>
     </div>
@@ -916,17 +917,17 @@ function toast(msg, tipo) {
     </div>
     <div style="display:flex;gap:10px">
       <div style="background:var(--white);border-radius:10px;padding:14px 20px;box-shadow:0 2px 14px rgba(0,0,0,.09);min-width:100px;text-align:center">
-        <div style="font-size:22px">&#x1F7E2;</div>
+        <div style="font-size:22px"></div>
         <div style="font-size:20px;font-weight:700;color:var(--green)" id="q-cnt-pagate">0</div>
         <div style="font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:.08em">Pagate</div>
       </div>
       <div style="background:var(--white);border-radius:10px;padding:14px 20px;box-shadow:0 2px 14px rgba(0,0,0,.09);min-width:100px;text-align:center">
-        <div style="font-size:22px">&#x1F7E0;</div>
+        <div style="font-size:22px"></div>
         <div style="font-size:20px;font-weight:700;color:var(--amber)" id="q-cnt-parziali">0</div>
         <div style="font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:.08em">Parziali</div>
       </div>
       <div style="background:var(--white);border-radius:10px;padding:14px 20px;box-shadow:0 2px 14px rgba(0,0,0,.09);min-width:100px;text-align:center">
-        <div style="font-size:22px">&#x1F534;</div>
+        <div style="font-size:22px"></div>
         <div style="font-size:20px;font-weight:700;color:var(--red)" id="q-cnt-npagate">0</div>
         <div style="font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:.08em">Non pagate</div>
       </div>
@@ -934,7 +935,7 @@ function toast(msg, tipo) {
   </div>
   <div class="card">
     <div class="card-head">
-      <span class="card-title">&#x1F4B0; <span class="acc">Registro Quote</span> <span id="q-anno-title"></span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> <span class="acc">Registro Quote</span> <span id="q-anno-title"></span></span>
     </div>
     <div id="q-table-wrap" class="table-scroll" style="max-height:45vh"></div>
   </div>
@@ -946,7 +947,7 @@ function toast(msg, tipo) {
   <!-- FORM MODULO -->
   <div class="card" style="margin-bottom:22px">
     <div class="card-head" style="flex-wrap:wrap;gap:10px">
-      <span class="card-title">🚗 <span class="acc">Compila Modulo</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5Z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg> <span class="acc">Compila Modulo</span></span>
       <div id="rim-toolbar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
         <div style="display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2)">
           <input type="checkbox" id="rim-contanti" checked style="accent-color:var(--gold);width:15px;height:15px;cursor:pointer"/>
@@ -970,10 +971,10 @@ function toast(msg, tipo) {
           <label for="rim-data-richiesta" style="font-size:11px;font-weight:600;color:rgba(255,255,255,.7);white-space:nowrap">Data richiesta:</label>
           <input type="date" id="rim-data-richiesta" style="background:transparent;border:none;color:#fff;font-size:12px;font-weight:600;cursor:pointer;outline:none;font-family:Lato,sans-serif;color-scheme:dark"/>
         </div>
-        <button onclick="apriAggiornaTariffario()" style="padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.85);font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">🚗 Tariffario ACI</button>
-        <button onclick="apriRiepilogoRimborsi()" style="padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">📊 Riepilogo</button>
-        <button class="btn-p" onclick="stampaRimborsoPdf()" style="white-space:nowrap">💾 Salva PDF</button>
-        <button onclick="salvaTuttiPdfRimborso()" style="padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">💾 Salva tutti PDF</button>
+        <button onclick="apriAggiornaTariffario()" style="padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.85);font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">Tariffario ACI</button>
+        <button onclick="apriRiepilogoRimborsi()" style="padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">Riepilogo</button>
+        <button class="btn-p" onclick="stampaRimborsoPdf()" style="white-space:nowrap">Salva PDF</button>
+        <button onclick="salvaTuttiPdfRimborso()" style="padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:Lato,sans-serif;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:600">Salva tutti PDF</button>
       </div>
     </div>
     <div style="padding:22px 26px">
@@ -989,7 +990,7 @@ function toast(msg, tipo) {
           <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:3px">Tariffa ACI €/km</div>
           <div style="font-size:16px;font-weight:700;color:var(--navy)" id="rim-tariffa-display">— seleziona componente</div>
           <div style="font-size:10px;color:var(--gray);margin-top:2px" id="rim-veicolo-display"></div>
-          <a href="https://costikm.aci.it" target="_blank" style="font-size:10px;color:var(--blue)">🔗 Consulta tabelle ACI</a>
+          <a href="https://costikm.aci.it" target="_blank" style="font-size:10px;color:var(--blue)">Consulta tabelle ACI</a>
         </div>
       </div>
 
@@ -1090,10 +1091,10 @@ function toast(msg, tipo) {
 
   <!-- SCELTA VISTA -->
   <div style="display:flex;gap:10px;margin-bottom:24px;justify-content:center">
-    <button onclick="setFinanzaView('incassi')"  id="fin-view-incassi"  class="btn-p" style="min-width:130px;background:linear-gradient(135deg,var(--gold),var(--goldl));color:var(--navy)">💰 Incassi</button>
-    <button onclick="setFinanzaView('prelievi')" id="fin-view-prelievi" class="btn-s" style="min-width:130px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">💸 Prelievi</button>
-    <button onclick="setFinanzaView('fatture')"  id="fin-view-fatture"  class="btn-s" style="min-width:130px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">🧾 Fatture/Rimborsi</button>
-    <button onclick="setFinanzaView('iva')"     id="fin-view-iva"     class="btn-s" style="min-width:130px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">🟣 IVA</button>
+    <button onclick="setFinanzaView('incassi')"  id="fin-view-incassi"  class="btn-p" style="min-width:130px;background:linear-gradient(135deg,var(--gold),var(--goldl));color:var(--navy)">Incassi</button>
+    <button onclick="setFinanzaView('prelievi')" id="fin-view-prelievi" class="btn-s" style="min-width:130px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">Prelievi</button>
+    <button onclick="setFinanzaView('fatture')"  id="fin-view-fatture"  class="btn-s" style="min-width:130px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">Fatture/Rimborsi</button>
+    <button onclick="setFinanzaView('iva')"     id="fin-view-iva"     class="btn-s" style="min-width:130px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">IVA</button>
   </div>
 
   <div id="fin-section-incassi">
@@ -1107,7 +1108,7 @@ function toast(msg, tipo) {
     <!-- ENTRATE -->
     <div class="card">
       <div class="card-head" style="background:linear-gradient(90deg,#15803d,#166534)">
-        <span class="card-title">📈 <span class="acc">Entrate</span></span>
+        <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg> <span class="acc">Entrate</span></span>
         <button class="btn-p" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)" onclick="addMovimento('entrata')">+ Aggiungi</button>
       </div>
       <div id="fin-entrate-list" style="padding:0"></div>
@@ -1120,7 +1121,7 @@ function toast(msg, tipo) {
     <!-- USCITE -->
     <div class="card">
       <div class="card-head" style="background:linear-gradient(90deg,#dc2626,#b91c1c)">
-        <span class="card-title">📉 <span class="acc">Uscite</span></span>
+        <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 9 4 4 3-3 5 6"/></svg> <span class="acc">Uscite</span></span>
         <button class="btn-p" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)" onclick="addMovimento('uscita')">+ Aggiungi</button>
       </div>
       <div id="fin-uscite-list" style="padding:0"></div>
@@ -1143,9 +1144,9 @@ function toast(msg, tipo) {
     </div>
     <div class="anno-tabs" id="prel-anno-tabs"></div>
     <div style="display:flex;gap:8px;margin-bottom:14px">
-      <button class="btn-p" onclick="apriModalPrelievo()">➕ Aggiungi</button>
-      <button class="btn-s" onclick="apriModalPrelievo(true)" id="prel-btn-mod" disabled style="color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.15)">✏️ Modifica</button>
-      <button class="btn-d" onclick="eliminaPrelievo()" id="prel-btn-del" disabled style="border-color:rgba(255,100,100,.6);color:rgba(255,150,150,1)">🗑 Elimina</button>
+      <button class="btn-p" onclick="apriModalPrelievo()">Aggiungi</button>
+      <button class="btn-s" onclick="apriModalPrelievo(true)" id="prel-btn-mod" disabled style="color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.15)">Modifica</button>
+      <button class="btn-d" onclick="eliminaPrelievo()" id="prel-btn-del" disabled style="border-color:rgba(255,100,100,.6);color:rgba(255,150,150,1)">Elimina</button>
     </div>
     <div class="table-scroll" style="max-height:45vh">
       <table style="width:100%;border-collapse:collapse">
@@ -1195,11 +1196,11 @@ function toast(msg, tipo) {
 
     <!-- TABELLA FATTURE -->
     <div style="margin-bottom:30px">
-      <div style="color:var(--goldl);font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:12px">🧾 Fatture</div>
+      <div style="color:var(--goldl);font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:12px">Fatture</div>
       <div style="display:flex;gap:8px;margin-bottom:14px">
-        <button class="btn-p" onclick="apriModalFattura()">➕ Aggiungi</button>
-        <button class="btn-s" onclick="apriModalFattura(true)" id="fatt-btn-mod" disabled style="color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.15)">✏️ Modifica</button>
-        <button class="btn-d" onclick="eliminaFattura()" id="fatt-btn-del" disabled style="border-color:rgba(255,100,100,.6);color:rgba(255,150,150,1)">🗑 Elimina</button>
+        <button class="btn-p" onclick="apriModalFattura()">Aggiungi</button>
+        <button class="btn-s" onclick="apriModalFattura(true)" id="fatt-btn-mod" disabled style="color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.15)">Modifica</button>
+        <button class="btn-d" onclick="eliminaFattura()" id="fatt-btn-del" disabled style="border-color:rgba(255,100,100,.6);color:rgba(255,150,150,1)">Elimina</button>
       </div>
       <div class="table-scroll" style="max-height:38vh">
         <table style="width:100%;border-collapse:collapse">
@@ -1218,11 +1219,11 @@ function toast(msg, tipo) {
 
     <!-- TABELLA RIMBORSI -->
     <div>
-      <div style="color:var(--goldl);font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:12px">💰 Rimborsi</div>
+      <div style="color:var(--goldl);font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:12px">Rimborsi</div>
       <div style="display:flex;gap:8px;margin-bottom:14px">
-        <button class="btn-p" onclick="apriModalRimborso()">➕ Aggiungi</button>
-        <button class="btn-s" onclick="apriModalRimborso(true)" id="rim-btn-mod" disabled style="color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.15)">✏️ Modifica</button>
-        <button class="btn-d" onclick="eliminaRimborso()" id="rim-btn-del" disabled style="border-color:rgba(255,100,100,.6);color:rgba(255,150,150,1)">🗑 Elimina</button>
+        <button class="btn-p" onclick="apriModalRimborso()">Aggiungi</button>
+        <button class="btn-s" onclick="apriModalRimborso(true)" id="rim-btn-mod" disabled style="color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.15)">Modifica</button>
+        <button class="btn-d" onclick="eliminaRimborso()" id="rim-btn-del" disabled style="border-color:rgba(255,100,100,.6);color:rgba(255,150,150,1)">Elimina</button>
       </div>
       <div class="table-scroll" style="max-height:38vh">
         <table style="width:100%;border-collapse:collapse">
@@ -1255,7 +1256,7 @@ function toast(msg, tipo) {
     </div>
     <div class="card">
       <div class="card-head">
-        <span class="card-title">🟣 <span class="acc">Riepilogo IVA Servizi</span></span>
+        <span class="card-title"> <span class="acc">Riepilogo IVA Servizi</span></span>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <div class="anno-tabs" id="iva-anno-tabs" style="margin:0"></div>
           <button class="btn-s" onclick="addIvaAnno()" style="white-space:nowrap">＋ Anno</button>
@@ -1291,9 +1292,9 @@ function toast(msg, tipo) {
 
   <!-- SUB-TABS: Prove / Servizi / Riepilogo -->
   <div style="display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap">
-    <button id="ptab-prove"     class="nav-btn active" onclick="selPresenzeTab('prove')"    >📅 Prove</button>
-    <button id="ptab-servizi"   class="nav-btn"        onclick="selPresenzeTab('servizi')"  >🎼 Servizi</button>
-    <button id="ptab-riepilogo" class="nav-btn"        onclick="selPresenzeTab('riepilogo')">📊 Riepilogo</button>
+    <button id="ptab-prove"     class="nav-btn active" onclick="selPresenzeTab('prove')"    >Prove</button>
+    <button id="ptab-servizi"   class="nav-btn"        onclick="selPresenzeTab('servizi')"  >Servizi</button>
+    <button id="ptab-riepilogo" class="nav-btn"        onclick="selPresenzeTab('riepilogo')">Riepilogo</button>
   </div>
 
   <!-- PROVE -->
@@ -1305,14 +1306,14 @@ function toast(msg, tipo) {
           <input type="date" class="inp" id="pres-nuova-data" style="width:155px"/>
           <input type="text" class="inp" id="pres-nuova-desc" placeholder="es. Prova settimanale" style="width:200px"/>
           <button class="btn-p" onclick="aggiungiProva()">+ Aggiungi</button>
-          <button class="btn-d" id="btn-cancella-prova" onclick="attivaModalitaCancella()" style="display:none">🗑 Cancella Prova</button>
+          <button class="btn-d" id="btn-cancella-prova" onclick="attivaModalitaCancella()" style="display:none">Cancella Prova</button>
         </div>
       </div>
     </div>
     <!-- Lista prove compatta -->
     <div id="pres-prove-wrap" style="display:none;margin-bottom:14px;background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)">
       <div style="padding:8px 14px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center">
-        <span>📅 Prove aggiunte: <span id="pres-prove-count">0</span></span>
+        <span>Prove aggiunte: <span id="pres-prove-count">0</span></span>
       </div>
       <div id="pres-prove-list" style="max-height:140px;overflow-y:auto"></div>
     </div>
@@ -1324,7 +1325,7 @@ function toast(msg, tipo) {
   <!-- SERVIZI (auto da foglio servizi) -->
   <div id="pres-tab-servizi" style="display:none">
     <div style="background:var(--bluebg);border:1px solid var(--blue);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--blue)">
-      ℹ️ Le presenze ai servizi sono prese automaticamente dal foglio <strong>Servizi</strong>.
+      Le presenze ai servizi sono prese automaticamente dal foglio <strong>Servizi</strong>.
     </div>
     <div id="pres-servizi-list"></div>
   </div>
@@ -1340,14 +1341,14 @@ function toast(msg, tipo) {
      TAB MODULISTICA
 ══════════════════════════════════════════════════════════════════════════ -->
 <div id="tab-modulistica" class="tab">
-  <div class="page-title">📁 <span class="acc">Modulistica</span></div>
+  <div class="page-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> <span class="acc">Modulistica</span></div>
 
   <!-- TOOLBAR -->
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;padding:14px 18px;background:var(--white);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <button class="btn-p" onclick="apriUploadFile()">📤 Carica File</button>
-      <button class="btn-s" onclick="apriGestisciCategorie()">🗂 Categorie</button>
-      <button class="btn-s" id="btn-import-drive-mod" onclick="driveImportModulisticaTree()" style="display:none">☁️ Importa struttura Drive</button>
+      <button class="btn-p" onclick="apriUploadFile()">Carica File</button>
+      <button class="btn-s" onclick="apriGestisciCategorie()">Categorie</button>
+      <button class="btn-s" id="btn-import-drive-mod" onclick="driveImportModulisticaTree()" style="display:none">Importa struttura Drive</button>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <input type="text" id="mod-cerca" class="inp"  placeholder="Cerca file..." style="width:200px" oninput="renderModulistica()"/>
@@ -1362,11 +1363,11 @@ function toast(msg, tipo) {
 
 
 <div id="tab-partiture" class="tab">
-  <div class="page-title">🎵 <span class="acc">Partiture</span></div>
+  <div class="page-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> <span class="acc">Partiture</span></div>
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;padding:14px 18px;background:var(--white);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <button class="btn-p" onclick="apriUploadPar()">📤 Carica File</button>
-      <button class="btn-s" onclick="apriGestisciCategoriePar()">🗂 Categorie</button>
+      <button class="btn-p" onclick="apriUploadPar()">Carica File</button>
+      <button class="btn-s" onclick="apriGestisciCategoriePar()">Categorie</button>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <input type="text" id="par-cerca" class="inp"  placeholder="Cerca partitura..." style="width:200px" oninput="renderPartiture()"/>
@@ -1400,13 +1401,13 @@ function toast(msg, tipo) {
   <!-- TOOLBAR -->
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding:14px 18px;background:var(--white);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <button class="btn-p" onclick="apriPannelloIndumenti()" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff">🧥 Indumenti</button>
+      <button class="btn-p" onclick="apriPannelloIndumenti()" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff">Indumenti</button>
       <div style="width:1px;height:30px;background:var(--border);margin:0 4px"></div>
-      <button class="btn-p" onclick="apriModalDivisa()" id="div-btn-aggiungi">➕ Componente</button>
-      <button class="btn-s" onclick="apriModalDivisa(true)" id="div-btn-modifica" disabled>✏️ Modifica</button>
-      <button class="btn-d" onclick="eliminaDivisa()" id="div-btn-elimina" disabled>🗑 Elimina</button>
+      <button class="btn-p" onclick="apriModalDivisa()" id="div-btn-aggiungi">Componente</button>
+      <button class="btn-s" onclick="apriModalDivisa(true)" id="div-btn-modifica" disabled>Modifica</button>
+      <button class="btn-d" onclick="eliminaDivisa()" id="div-btn-elimina" disabled>Elimina</button>
     </div>
-    <button class="btn-s" onclick="esportaDiviseExcel()" style="color:var(--green);border-color:var(--green);font-weight:700">📥 Esporta Excel</button>
+    <button class="btn-s" onclick="esportaDiviseExcel()" style="color:var(--green);border-color:var(--green);font-weight:700">Esporta Excel</button>
   </div>
 
   <!-- TABELLA -->
@@ -1425,7 +1426,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-prelievo" onclick="closeOnBg(event,'modal-prelievo')">
   <div class="modal-box" style="max-width:400px">
     <div class="card-head">
-      <span class="card-title">💸 <span class="acc">Prelievo</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> <span class="acc">Prelievo</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-prelievo')">✕</button>
     </div>
     <div class="modal-body">
@@ -1441,7 +1442,7 @@ function toast(msg, tipo) {
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-prelievo')">Annulla</button>
-      <button class="btn-p" onclick="salvaPrelievo()">💾 Salva</button>
+      <button class="btn-p" onclick="salvaPrelievo()">Salva</button>
     </div>
   </div>
 </div>
@@ -1450,7 +1451,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-fattura" onclick="closeOnBg(event,'modal-fattura')">
   <div class="modal-box" style="max-width:480px">
     <div class="card-head">
-      <span class="card-title">🧾 <span class="acc">Fattura</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg> <span class="acc">Fattura</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-fattura')">✕</button>
     </div>
     <div class="modal-body">
@@ -1467,7 +1468,7 @@ function toast(msg, tipo) {
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-fattura')">Annulla</button>
-      <button class="btn-p" onclick="salvaFattura()">💾 Salva</button>
+      <button class="btn-p" onclick="salvaFattura()">Salva</button>
     </div>
   </div>
 </div>
@@ -1477,7 +1478,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-rimborso" onclick="closeOnBg(event,'modal-rimborso')">
   <div class="modal-box" style="max-width:500px">
     <div class="card-head">
-      <span class="card-title">💰 <span class="acc">Rimborso</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> <span class="acc">Rimborso</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-rimborso')">✕</button>
     </div>
     <div class="modal-body">
@@ -1507,7 +1508,7 @@ function toast(msg, tipo) {
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-rimborso')">Annulla</button>
-      <button class="btn-p" onclick="salvaRimborso()">💾 Salva</button>
+      <button class="btn-p" onclick="salvaRimborso()">Salva</button>
     </div>
   </div>
 </div>
@@ -1516,7 +1517,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-riepilogo-rim" onclick="closeOnBg(event,'modal-riepilogo-rim')">
   <div class="modal-box" style="max-width:620px">
     <div class="card-head" style="flex-wrap:wrap;gap:8px">
-      <span class="card-title">📊 <span class="acc">Riepilogo Rimborsi per Componente</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg> <span class="acc">Riepilogo Rimborsi per Componente</span></span>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <select id="riepi-anno-sel" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:6px;color:#fff;font-size:12px;font-weight:600;padding:5px 8px;font-family:Lato,sans-serif;color-scheme:dark" onchange="_setRiepiAnno(Number(this.value));renderRiepilogoRimborsi()"></select>
         <label style="font-size:11px;font-weight:600;color:rgba(255,255,255,.7)">Dal:</label>
@@ -1553,7 +1554,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-upload-file" onclick="closeOnBg(event,'modal-upload-file')">
   <div class="modal-box" style="max-width:460px">
     <div class="card-head">
-      <span class="card-title">📤 <span class="acc">Carica File</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg> <span class="acc">Carica File</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-upload-file')">✕</button>
     </div>
     <div class="modal-body">
@@ -1573,7 +1574,7 @@ function toast(msg, tipo) {
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-upload-file')">Annulla</button>
-      <button class="btn-p" onclick="salvaFile()">📤 Carica</button>
+      <button class="btn-p" onclick="salvaFile()">Carica</button>
     </div>
   </div>
 </div>
@@ -1582,14 +1583,14 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-mod-categorie" onclick="closeOnBg(event,'modal-mod-categorie')">
   <div class="modal-box" style="max-width:400px">
     <div class="card-head">
-      <span class="card-title">🗂 <span class="acc">Categorie</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> <span class="acc">Categorie</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-mod-categorie')">✕</button>
     </div>
     <div class="modal-body">
       <div id="mod-cat-lista" style="margin-bottom:14px"></div>
       <div style="display:flex;gap:8px">
         <input class="inp" id="mod-nuova-cat" placeholder="Nome nuova categoria" style="flex:1;text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"/>
-        <button class="btn-p" onclick="aggiungiCategoria()">➕</button>
+        <button class="btn-p" onclick="aggiungiCategoria()"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
     </div>
     <div class="form-act">
@@ -1602,7 +1603,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-upload-par" onclick="closeOnBg(event,'modal-upload-par')">
   <div class="modal-box" style="max-width:460px">
     <div class="card-head">
-      <span class="card-title">🎵 <span class="acc">Carica Partitura</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> <span class="acc">Carica Partitura</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-upload-par')">✕</button>
     </div>
     <div class="modal-body">
@@ -1622,7 +1623,7 @@ function toast(msg, tipo) {
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-upload-par')">Annulla</button>
-      <button class="btn-p" onclick="salvaFilePar()">📤 Carica</button>
+      <button class="btn-p" onclick="salvaFilePar()">Carica</button>
     </div>
   </div>
 </div>
@@ -1631,14 +1632,14 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-par-categorie" onclick="closeOnBg(event,'modal-par-categorie')">
   <div class="modal-box" style="max-width:400px">
     <div class="card-head">
-      <span class="card-title">🗂 <span class="acc">Categorie Partiture</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> <span class="acc">Categorie Partiture</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-par-categorie')">✕</button>
     </div>
     <div class="modal-body">
       <div id="par-cat-lista" style="margin-bottom:14px"></div>
       <div style="display:flex;gap:8px">
         <input class="inp" id="par-nuova-cat" placeholder="Nome nuova categoria" style="flex:1;text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"/>
-        <button class="btn-p" onclick="aggiungiCategoriaPar()">➕</button>
+        <button class="btn-p" onclick="aggiungiCategoriaPar()"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
     </div>
     <div class="form-act">
@@ -1651,7 +1652,7 @@ function toast(msg, tipo) {
 <div id="modal-comodato" class="modal" onclick="closeOnBg(event,'modal-comodato')">
   <div class="modal-box" style="max-width:620px;width:96%">
     <div class="card-head">
-      <span class="card-title" id="comodato-title">📄 <span class="acc">Comodato Divise</span></span>
+      <span class="card-title" id="comodato-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg> <span class="acc">Comodato Divise</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-comodato')">✕</button>
     </div>
     <div style="padding:20px">
@@ -1674,9 +1675,9 @@ function toast(msg, tipo) {
       </div>
       <!-- Bottoni -->
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn-p" onclick="salvaComodatoPDF()" style="flex:1;min-width:140px">💾 Salva PDF su Drive</button>
-        <button class="btn-s" onclick="apriComodatoPreview()" style="flex:1;min-width:140px">👁 Anteprima PDF</button>
-        <button class="btn-d" onclick="eliminaComodato()" id="comodato-btn-elimina" style="flex:1;min-width:120px">🗑 Elimina</button>
+        <button class="btn-p" onclick="salvaComodatoPDF()" style="flex:1;min-width:140px">Salva PDF su Drive</button>
+        <button class="btn-s" onclick="apriComodatoPreview()" style="flex:1;min-width:140px">Anteprima PDF</button>
+        <button class="btn-d" onclick="eliminaComodato()" id="comodato-btn-elimina" style="flex:1;min-width:120px">Elimina</button>
       </div>
     </div>
   </div>
@@ -1686,9 +1687,9 @@ function toast(msg, tipo) {
 <div id="modal-firma" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9200;align-items:center;justify-content:center;flex-direction:column">
   <div style="background:#fff;border-radius:16px;padding:20px;width:min(700px,96vw);box-shadow:0 24px 80px rgba(0,0,0,.6)">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-      <span style="font-size:15px;font-weight:700;color:var(--navy)" id="firma-modal-title">✍️ Firma Componente</span>
+      <span style="font-size:15px;font-weight:700;color:var(--navy)" id="firma-modal-title">Firma Componente</span>
       <div style="display:flex;gap:8px">
-        <button onclick="cancellaFirmaCanvas()" style="padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:12px">🗑 Cancella</button>
+        <button onclick="cancellaFirmaCanvas()" style="padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:12px">Cancella</button>
         <button onclick="confermaFirma()" class="btn-p" style="padding:8px 20px">✓ Conferma</button>
         <button onclick="chiudiFirmaModal()" style="padding:6px 12px;border-radius:6px;border:1px solid var(--red);color:var(--red);background:#fff;cursor:pointer;font-size:12px">✕</button>
       </div>
@@ -1702,7 +1703,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-indumenti-panel" onclick="closeOnBg(event,'modal-indumenti-panel')">
   <div class="modal-box" style="max-width:520px">
     <div class="card-head">
-      <span class="card-title">🧥 Gestione <span class="acc">Indumenti</span></span>
+      <span class="card-title">Gestione <span class="acc">Indumenti</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-indumenti-panel')">✕</button>
     </div>
     <div class="modal-body">
@@ -1714,11 +1715,11 @@ function toast(msg, tipo) {
         <div>
           <label class="lbl">Categoria</label>
           <select class="inp" id="ind-cat">
-            <option value="invernale">🧥 Invernale</option>
-            <option value="estiva">👕 Estiva</option>
+            <option value="invernale">Invernale</option>
+            <option value="estiva">Estiva</option>
           </select>
         </div>
-        <button class="btn-p" onclick="salvaIndumento()" id="ind-btn-salva" style="white-space:nowrap;height:38px">➕ Aggiungi</button>
+        <button class="btn-p" onclick="salvaIndumento()" id="ind-btn-salva" style="white-space:nowrap;height:38px">Aggiungi</button>
       </div>
       <div class="sec-label" style="margin-bottom:8px">Indumenti definiti</div>
       <div id="ind-lista" style="border:1px solid var(--border);border-radius:8px;overflow:hidden;max-height:340px;overflow-y:auto">
@@ -1734,7 +1735,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-indumento" onclick="closeOnBg(event,'modal-indumento')">
   <div class="modal-box" style="max-width:420px">
     <div class="card-head">
-      <span class="card-title">👔 Nuovo <span class="acc">Indumento</span></span>
+      <span class="card-title">Nuovo <span class="acc">Indumento</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-indumento')">✕</button>
     </div>
     <div class="modal-body">
@@ -1745,14 +1746,14 @@ function toast(msg, tipo) {
       <div>
         <label class="lbl">Categoria</label>
         <select class="inp" id="ind-cat">
-          <option value="invernale">🧥 Invernale</option>
-          <option value="estiva">👕 Estiva</option>
+          <option value="invernale">Invernale</option>
+          <option value="estiva">Estiva</option>
         </select>
       </div>
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-indumento')">Annulla</button>
-      <button class="btn-p" onclick="salvaIndumento()">💾 Salva</button>
+      <button class="btn-p" onclick="salvaIndumento()">Salva</button>
     </div>
   </div>
 </div>
@@ -1761,7 +1762,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-divisa" onclick="closeOnBg(event,'modal-divisa')">
   <div class="modal-box" style="max-width:520px">
     <div class="card-head">
-      <span class="card-title">👔 <span class="acc">Divise Componente</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2Z"/></svg> <span class="acc">Divise Componente</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-divisa')">✕</button>
     </div>
     <div class="modal-body">
@@ -1777,7 +1778,7 @@ function toast(msg, tipo) {
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-divisa')">Annulla</button>
-      <button class="btn-p" onclick="salvaModalDivisa()">💾 Salva</button>
+      <button class="btn-p" onclick="salvaModalDivisa()">Salva</button>
     </div>
   </div>
 </div>
@@ -1788,7 +1789,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-comp" onclick="closeOnBg(event,'modal-comp')">
   <div class="modal-box">
     <div class="card-head">
-      <span class="card-title" id="comp-form-title">👤 Nuovo <span class="acc">Componente</span></span>
+      <span class="card-title" id="comp-form-title">Nuovo <span class="acc">Componente</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-comp')">✕</button>
     </div>
     <div class="modal-body">
@@ -1837,7 +1838,7 @@ function toast(msg, tipo) {
       <div class="sec-label">Documento d'Identità</div>
       <input type="file" id="c-doc-file" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleDocFile()"/>
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-        <button class="btn-p" onclick="document.getElementById('c-doc-file').click()">📎 Carica Documento</button>
+        <button class="btn-p" onclick="document.getElementById('c-doc-file').click()">Carica Documento</button>
         <span id="c-doc-label" style="font-size:13px;color:var(--gray)">PDF, JPG o PNG</span>
         <button class="btn-d" id="c-doc-remove" style="display:none;margin-left:auto" onclick="removeDoc()">Rimuovi</button>
       </div>
@@ -1878,8 +1879,8 @@ function toast(msg, tipo) {
       </div>
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;flex-wrap:wrap">
         <span style="font-size:11px;color:var(--gray)">Non trovi il modello?</span>
-        <a href="https://costikm.aci.it" target="_blank" style="font-size:11px;color:var(--blue);text-decoration:none">🔗 Consulta sito ACI</a>
-        <a href="https://www.fiscoetasse.com/files/21062/tabelle-aci-2026.pdf" target="_blank" style="font-size:11px;color:var(--blue);text-decoration:none">📄 Scarica PDF ACI 2026</a>
+        <a href="https://costikm.aci.it" target="_blank" style="font-size:11px;color:var(--blue);text-decoration:none">Consulta sito ACI</a>
+        <a href="https://www.fiscoetasse.com/files/21062/tabelle-aci-2026.pdf" target="_blank" style="font-size:11px;color:var(--blue);text-decoration:none">Scarica PDF ACI 2026</a>
       </div>
       <div style="display:flex;align-items:center;gap:8px;margin-top:8px;margin-bottom:4px">
         <input type="checkbox" id="c-vm-chk" onchange="toggleVeicoloManuale('c')" style="accent-color:var(--gold);width:15px;height:15px;cursor:pointer"/>
@@ -1972,7 +1973,7 @@ function toast(msg, tipo) {
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-comp')">Annulla</button>
-      <button class="btn-p" onclick="saveComponente()">💾 Salva</button>
+      <button class="btn-p" onclick="saveComponente()">Salva</button>
     </div>
   </div>
 </div>
@@ -1983,12 +1984,12 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-comp-det" onclick="closeOnBg(event,'modal-comp-det')">
   <div class="modal-box" style="max-width:580px">
     <div class="card-head">
-      <span class="card-title" id="comp-det-title">👤 <span class="acc"></span></span>
+      <span class="card-title" id="comp-det-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> <span class="acc"></span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-comp-det')">✕</button>
     </div>
     <div class="detail-grid" id="comp-det-grid"></div>
     <div class="form-act">
-      <button class="btn-p" id="comp-det-edit-btn">✏️ Modifica</button>
+      <button class="btn-p" id="comp-det-edit-btn">Modifica</button>
     </div>
   </div>
 </div>
@@ -1999,7 +2000,7 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-serv" onclick="closeOnBg(event,'modal-serv')">
   <div class="modal-box">
     <div class="card-head">
-      <span class="card-title" id="serv-form-title">🎼 Nuovo <span class="acc">Servizio</span></span>
+      <span class="card-title" id="serv-form-title">Nuovo <span class="acc">Servizio</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-serv')">✕</button>
     </div>
     <div class="modal-body">
@@ -2090,7 +2091,7 @@ function toast(msg, tipo) {
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-serv')">Annulla</button>
-      <button class="btn-p" onclick="saveServizio()">💾 Salva Servizio</button>
+      <button class="btn-p" onclick="saveServizio()">Salva Servizio</button>
     </div>
   </div>
 </div>
@@ -2101,17 +2102,17 @@ function toast(msg, tipo) {
 <div class="modal" id="modal-serv-det" onclick="closeOnBg(event,'modal-serv-det')">
   <div class="modal-box" style="max-width:660px">
     <div class="card-head">
-      <span class="card-title" id="serv-det-title">🎼 <span class="acc"></span></span>
+      <span class="card-title" id="serv-det-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> <span class="acc"></span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-serv-det')">✕</button>
     </div>
     <div class="modal-body" id="serv-det-body"></div>
     <div class="form-act" style="justify-content:space-between">
       <div class="dropdown">
-        <button class="btn-p" onclick="scaricaDocx()">💾 Salva .docx</button>
+        <button class="btn-p" onclick="scaricaDocx()">Salva .docx</button>
       </div>
       <div style="display:flex;gap:10px">
         <button class="btn-s" onclick="closeModal('modal-serv-det')">Chiudi</button>
-        <button class="btn-p" id="serv-det-edit-btn">✏️ Modifica</button>
+        <button class="btn-p" id="serv-det-edit-btn">Modifica</button>
       </div>
     </div>
   </div>
@@ -2578,7 +2579,7 @@ async function getValidDriveToken(){
   }
 }
 
-// Mostra/rimuove il badge ⚠️ sul pulsante Drive quando il token non è rinnovabile
+// Mostra/rimuove il badge sul pulsante Drive quando il token non è rinnovabile
 function _aggiornaDriveWarnUI(){
   const btn = document.getElementById('btn-gdrive');
   if(!btn) return;
@@ -2593,7 +2594,7 @@ function _aggiornaDriveWarnUI(){
       btn.style.position = 'relative';
       btn.appendChild(badge);
     }
-    toast('⚠️ Sessione Google Drive in scadenza. Salva il file e riconnetti Drive.', 'warn');
+    toast('Sessione Google Drive in scadenza. Salva il file e riconnetti Drive.', 'warn');
   }else{
     if(oldBadge) oldBadge.remove();
   }
@@ -2672,7 +2673,7 @@ function aggiornaPulsanteGDrive(){
     }
     if(btnCarica) btnCarica.style.display = 'flex';
     if(btnSalva) btnSalva.style.display = _driveDataLoaded ? 'flex' : 'none';
-    if(mobGdrive) mobGdrive.textContent = '\uD83D\uDD17 Google Drive: Disconnetti';
+    if(mobGdrive) mobGdrive.textContent = 'Google Drive: Disconnetti';
     if(mobCarica) mobCarica.style.display = '';
     if(mobSalva) mobSalva.style.display = _driveDataLoaded ? '' : 'none';
     const btnImpDrive=document.getElementById('btn-import-drive-mod');
@@ -2686,7 +2687,7 @@ function aggiornaPulsanteGDrive(){
     }
     if(btnCarica) btnCarica.style.display = 'none';
     if(btnSalva) btnSalva.style.display = 'none';
-    if(mobGdrive) mobGdrive.textContent = '\uD83D\uDD17 Google Drive: Connetti';
+    if(mobGdrive) mobGdrive.textContent = 'Google Drive: Connetti';
     if(mobCarica) mobCarica.style.display = 'none';
     if(mobSalva) mobSalva.style.display = 'none';
     const btnImpDrive2=document.getElementById('btn-import-drive-mod');
@@ -3153,7 +3154,7 @@ function renderFinAnnoTabs(){
   const anni = [...new Set([ANNO,...Object.keys(finanze).map(Number)])].sort((a,b)=>b-a);
   document.getElementById('fin-anno-tabs').innerHTML =
     '<span style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:.08em;text-transform:uppercase">Anno:</span>' +
-    `<select onchange="selFinAnno(Number(this.value))" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===finAnnoSel?'selected':''}>${a}</option>`).join('') + `</select>` + (finAnnoSel!==ANNO?`<button onclick="eliminaAnno(finanze,${finAnnoSel},ANNO,()=>{finAnnoSel=ANNO;renderFinanze()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">🗑 Elimina anno</button>`:'') +
+    `<select onchange="selFinAnno(Number(this.value))" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===finAnnoSel?'selected':''}>${a}</option>`).join('') + `</select>` + (finAnnoSel!==ANNO?`<button onclick="eliminaAnno(finanze,${finAnnoSel},ANNO,()=>{finAnnoSel=ANNO;renderFinanze()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">Elimina anno</button>`:'') +
     `<button onclick="addFinAnno()" style="padding:8px 16px;border-radius:8px;border:2px dashed rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.4);font-size:12px">+ Anno</button>`;
 }
 
@@ -3228,9 +3229,9 @@ function renderFinanze(){
 
   // ── KPI ──────────────────────────────────────────────────────────────────
   document.getElementById('fin-kpi').innerHTML = [
-    {label:'Totale Entrate', val:'€ '+totE.toFixed(2), color:'var(--green)', icon:'📈'},
-    {label:'Totale Uscite',  val:'€ '+totU.toFixed(2), color:'var(--red)',   icon:'📉'},
-    {label:'Saldo '+finAnnoSel, val:(saldo>=0?'+ ':'- ')+'€ '+Math.abs(saldo).toFixed(2), color:saldo>=0?'var(--green)':'var(--red)', icon:saldo>=0?'✅':'⚠️'},
+    {label:'Totale Entrate', val:'€ '+totE.toFixed(2), color:'var(--green)', icon:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>'},
+    {label:'Totale Uscite',  val:'€ '+totU.toFixed(2), color:'var(--red)',   icon:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 9 4 4 3-3 5 6"/></svg>'},
+    {label:'Saldo '+finAnnoSel, val:(saldo>=0?'+ ':'- ')+'€ '+Math.abs(saldo).toFixed(2), color:saldo>=0?'var(--green)':'var(--red)', icon:saldo>=0?'':''},
   ].map(k=>`
     <div class="kpi-card" style="border-top:4px solid ${k.color};text-align:center">
       <div style="font-size:26px">${k.icon}</div>
@@ -3251,8 +3252,8 @@ function renderFinanze(){
       <div style="text-align:right;font-size:14px;font-weight:700;color:${tipo==='entrata'?'var(--green)':'var(--red)'}">€ ${Number(r.importo||0).toFixed(2)}</div>
       <div style="display:flex;gap:4px;align-items:center">
         ${isAuto ? '<span style="font-size:10px;background:var(--bluebg);color:var(--blue);padding:2px 6px;border-radius:4px;font-weight:700;margin-right:4px">AUTO</span>' : ''}
-        <button class="btn-s" style="padding:4px 8px;font-size:11px" onclick="editMovimento('${tipo}','${r.id}')">✏️</button>
-        ${!isAuto ? `<button class="btn-d" style="padding:4px 8px" onclick="deleteMovimento('${tipo}','${r.id}')">🗑</button>` : ''}
+        <button class="btn-s" style="padding:4px 8px;font-size:11px" onclick="editMovimento('${tipo}','${r.id}')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        ${!isAuto ? `<button class="btn-d" style="padding:4px 8px" onclick="deleteMovimento('${tipo}','${r.id}')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>` : ''}
       </div>
     </div>`;
   }
@@ -3271,8 +3272,8 @@ function renderFinanze(){
 function addMovimento(tipo){
   movTipo = tipo; movEditId = null;
   document.getElementById('mov-title').innerHTML = tipo==='entrata'
-    ? '📈 <span class="acc">Nuova Entrata</span>'
-    : '📉 <span class="acc">Nuova Uscita</span>';
+    ? '<span class="acc">Nuova Entrata</span>'
+    : '<span class="acc">Nuova Uscita</span>';
   const cats = tipo==='entrata' ? CAT_ENTRATE.filter(c=>c!=='Quote sociali'&&c!=='Cassa Servizi') : CAT_USCITE.filter(c=>c!=='Spese servizi');
   document.getElementById('mov-categoria').innerHTML = cats.map(c=>`<option>${c}</option>`).join('');
   document.getElementById('mov-data').value = new Date().toISOString().slice(0,10);
@@ -3288,8 +3289,8 @@ function editMovimento(tipo, id){
   const mov = lista.find(m=>m.id===id);
   movTipo=tipo; movEditId=id;
   document.getElementById('mov-title').innerHTML = tipo==='entrata'
-    ? '📈 <span class="acc">Modifica Entrata</span>'
-    : '📉 <span class="acc">Modifica Uscita</span>';
+    ? '<span class="acc">Modifica Entrata</span>'
+    : '<span class="acc">Modifica Uscita</span>';
   const cats = tipo==='entrata' ? CAT_ENTRATE.filter(c=>c!=='Quote sociali'&&c!=='Cassa Servizi') : CAT_USCITE.filter(c=>c!=='Spese servizi');
   document.getElementById('mov-categoria').innerHTML = cats.map(c=>`<option>${c}</option>`).join('');
   if(mov){
@@ -3430,7 +3431,7 @@ function aggiornaRimComponente(){
 
   const tDisp = document.getElementById('rim-tariffa-display');
   const vDisp = document.getElementById('rim-veicolo-display');
-  if(tDisp) tDisp.textContent = tariffa ? '€ '+tariffa.toFixed(4)+'/km' : '⚠️ Non impostata — vai in Componenti';
+  if(tDisp) tDisp.textContent = tariffa ? '€ '+tariffa.toFixed(4)+'/km' : 'Non impostata — vai in Componenti';
   if(vDisp) vDisp.textContent = veicolo + (targa ? '  •  Targa: ' + targa : '');
 
   const destHidden = document.getElementById('rim-new-dest');
@@ -3440,8 +3441,8 @@ function aggiornaRimComponente(){
     const kmAR = comuneRes && DISTANZE[comuneRes] ? DISTANZE[comuneRes]*2 : null;
     if(comuneRes){
       destBadge.innerHTML = `<span style="color:var(--navy)">${esc(comuneRes)}</span>`
-        + (kmAR ? `<span style="margin-left:8px;font-size:11px;font-weight:400;color:var(--green)">📍 ${kmAR} km A/R</span>`
-                : `<span style="margin-left:8px;font-size:11px;color:var(--amber)">⚠️ Non in tabella — inserisci km</span>`);
+        + (kmAR ? `<span style="margin-left:8px;font-size:11px;font-weight:400;color:var(--green)">${kmAR} km A/R</span>`
+                : `<span style="margin-left:8px;font-size:11px;color:var(--amber)">Non in tabella — inserisci km</span>`);
     } else {
       destBadge.textContent = '— comune non impostato —';
     }
@@ -3588,7 +3589,7 @@ function renderRimborsiTabella(){
       <td style="padding:10px 10px;border-bottom:1px solid var(--border);font-size:13px;text-align:right">${Number(r.altreSpese||0)?'€ '+Number(r.altreSpese).toFixed(2):'—'}</td>
       <td style="padding:10px 10px;border-bottom:1px solid var(--border);font-size:14px;font-weight:700;text-align:right;color:var(--navy)">${tot?'€ '+tot.toFixed(2):'—'}</td>
       <td style="padding:10px 6px;border-bottom:1px solid var(--border)">
-        <button class="btn-d" onclick="rimuoviRigaRim(${r.id})" style="padding:5px 8px" title="Elimina riga">🗑</button>
+        <button class="btn-d" onclick="rimuoviRigaRim(${r.id})" style="padding:5px 8px" title="Elimina riga"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
       </td>
     </tr>`;
   }).join('');
@@ -3701,7 +3702,7 @@ async function salvaTuttiPdfRimborso(){
   const e=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const fmt=n=>n?'€ '+n.toFixed(2):'—';
   const logoSrc=impostazioni.logoData||(typeof LOGO_WORD_B64!=='undefined'?'data:image/png;base64,'+LOGO_WORD_B64:'');
-  const logoHtml=logoSrc?`<img src="${logoSrc}" style="width:80px;height:80px;object-fit:contain"/>`:`<div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:40px">🎺</div>`;
+  const logoHtml=logoSrc?`<img src="${logoSrc}" style="width:80px;height:80px;object-fit:contain"/>`:`<div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:40px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>`;
 
   for(let idx=0;idx<lista.length;idx++){
     const comp=lista[idx];
@@ -3805,7 +3806,7 @@ function stampaRimborsoPdf(){
   const logoSrc = impostazioni.logoData || (typeof LOGO_WORD_B64!=='undefined' ? 'data:image/png;base64,'+LOGO_WORD_B64 : '');
   const logoHtml = logoSrc
     ? `<img src="${logoSrc}" style="width:80px;height:80px;object-fit:contain"/>`
-    : `<div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:40px">🎺</div>`;
+    : `<div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:40px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>`;
 
   const righeHtml = righe.map((r,i) => `
     <tr style="background:${i%2===0?'#ffffff':'#f7f7f7'}">
@@ -4018,7 +4019,7 @@ function renderQuoteAnnoTabs(){
   const anni=[...new Set([ANNO,...Object.keys(quote).map(Number)])].sort((a,b)=>b-a);
   document.getElementById('quote-anno-tabs').innerHTML=
     '<span style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:.08em;text-transform:uppercase">Anno:</span>'+
-    `<select onchange="selQuoteAnno(Number(this.value))" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===quoteAnnoSel?'selected':''}>${a}</option>`).join('') + `</select>` + (quoteAnnoSel!==ANNO?`<button onclick="eliminaAnno(quote,${quoteAnnoSel},ANNO,()=>{quoteAnnoSel=ANNO;renderQuote()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">🗑 Elimina anno</button>`:'')+
+    `<select onchange="selQuoteAnno(Number(this.value))" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===quoteAnnoSel?'selected':''}>${a}</option>`).join('') + `</select>` + (quoteAnnoSel!==ANNO?`<button onclick="eliminaAnno(quote,${quoteAnnoSel},ANNO,()=>{quoteAnnoSel=ANNO;renderQuote()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">Elimina anno</button>`:'')+
     '<button onclick="addQuoteAnno()" style="padding:8px 16px;border-radius:8px;border:2px dashed rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.4);font-size:12px">+ Anno</button>';
 }
 
@@ -4088,12 +4089,12 @@ function renderQuoteTabella(){
     if(st==='pagata')nPag++; else if(st==='parziale')nParz++; else if(st==='nopagata')nNo++;
 
     const flag=st==='pagata'
-      ? '<span style="font-size:22px" title="Pagata">&#x1F7E2;</span>'
+      ? '<span style="font-size:22px" title="Pagata"></span>'
       : st==='parziale'
-        ? '<span style="font-size:22px" title="Parziale">&#x1F7E0;</span>'
+        ? '<span style="font-size:22px" title="Parziale"></span>'
         : st==='nd'
           ? '<span style="color:var(--gray);font-size:14px">—</span>'
-          : '<span style="font-size:22px" title="Non pagata">&#x1F534;</span>';
+          : '<span style="font-size:22px" title="Non pagata"></span>';
 
     const mancante=dovuto>0?dovuto-versato:0;
     const versSorted=[...vers].sort((a,b)=>(a.data||'').localeCompare(b.data||''));
@@ -4116,12 +4117,12 @@ function renderQuoteTabella(){
       </td>
       <td style="padding:12px 15px;text-align:right;font-weight:700;color:var(--green);font-size:13px;border-bottom:1px solid var(--border)">€ ${versato.toFixed(2)}</td>
       <td style="padding:12px 15px;text-align:right;font-weight:700;color:${mancante>0?'var(--red)':'var(--green)'};font-size:13px;border-bottom:1px solid var(--border)">
-        ${mancante>0?'&#x2212; € '+mancante.toFixed(2):'<span style="color:var(--green)">&#x2714;</span>'}
+        ${mancante>0?'&#x2212; € '+mancante.toFixed(2):'<span style="color:var(--green)"></span>'}
       </td>
       <td style="padding:12px 15px;text-align:center;border-bottom:1px solid var(--border)">${flag}</td>
       <td style="padding:12px 15px;font-size:11px;border-bottom:1px solid var(--border);max-width:220px">${versDisplay}</td>
       <td style="padding:12px 15px;border-bottom:1px solid var(--border)">
-        ${c._ex?'<span title="Componente eliminato: non modificabile" style="font-size:11px;font-weight:700;color:var(--gray);white-space:nowrap">&#x1F512; Ex componente</span>':`<button class="btn-p" style="font-size:11px;padding:6px 14px" onclick="openVersamenti(${c.id})">&#x1F4B3; Gestisci</button>`}
+        ${c._ex?'<span title="Componente eliminato: non modificabile" style="font-size:11px;font-weight:700;color:var(--gray);white-space:nowrap">Ex componente</span>':`<button class="btn-p" style="font-size:11px;padding:6px 14px" onclick="openVersamenti(${c.id})">Gestisci</button>`}
       </td>
     </tr>`;
   }).join('');
@@ -4165,7 +4166,7 @@ function openVersamenti(cid){
   if(!getC(cid)){toast('Componente eliminato: la quota è in sola lettura','warn');return;}
   versCompId=cid;
   const c=getC(cid);
-  document.getElementById('vers-title').innerHTML=`&#x1F4B0; <span class="acc">${esc(c.cognome+' '+c.nome)}</span> &mdash; ${quoteAnnoSel}`;
+  document.getElementById('vers-title').innerHTML=`<span class="acc">${esc(c.cognome+' '+c.nome)}</span> &mdash; ${quoteAnnoSel}`;
   renderVersamentiModal();
   openModal('modal-vers');
 }
@@ -4174,7 +4175,7 @@ function apriGestisciVersamento(cid,vid){
   if(!getC(cid)){toast('Componente eliminato: la quota è in sola lettura','warn');return;}
   versCompId=cid;
   const c=getC(cid);
-  document.getElementById('vers-title').innerHTML=`&#x1F4B0; <span class="acc">${esc(c.cognome+' '+c.nome)}</span> &mdash; ${quoteAnnoSel}`;
+  document.getElementById('vers-title').innerHTML=`<span class="acc">${esc(c.cognome+' '+c.nome)}</span> &mdash; ${quoteAnnoSel}`;
   renderVersamentiModal();
   openModal('modal-vers');
   if(vid){
@@ -4193,7 +4194,7 @@ function renderVersamentiModal(){
   const versato=vers.reduce((a,v)=>a+Number(v.importo||0),0);
   const mancante=dovuto-versato;
   const st=statusQuota(quoteAnnoSel,versCompId);
-  const flagIcon=st==='pagata'?'&#x1F7E2; Pagata':st==='parziale'?'&#x1F7E0; Parziale':'&#x1F534; Non pagata';
+  const flagIcon=st==='pagata'?'Pagata':st==='parziale'?'Parziale':'Non pagata';
 
   let html=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px">
     ${[['Dovuta','€ '+dovuto,'var(--amber)'],['Versato','€ '+versato.toFixed(2),'var(--green)'],
@@ -4214,15 +4215,15 @@ function renderVersamentiModal(){
       html+=`<div data-vers-id="${v.id}" style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:8px">
         <div>
           <div style="font-size:13px;font-weight:600">${fd(v.data)}</div>
-          ${isServ?`<div style="font-size:10px;font-weight:700;color:var(--blue);margin-top:2px">🎼 ${esc(v.descrizione)}</div>`:''}
+          ${isServ?`<div style="font-size:10px;font-weight:700;color:var(--blue);margin-top:2px">${esc(v.descrizione)}</div>`:''}
         </div>
         <div style="font-size:16px;font-weight:700;color:var(--green)">€ ${Number(v.importo).toFixed(2)}</div>
         ${isServ
           ? `<div style="display:flex;align-items:center;gap:6px">
               <span style="font-size:10px;background:var(--bluebg);color:var(--blue);padding:3px 8px;border-radius:4px;font-weight:700;white-space:nowrap">AUTO</span>
-              <button class="btn-d" onclick="removeVersamento(${v.id})" style="padding:5px 10px" title="Elimina">&#x1F5D1;</button>
+              <button class="btn-d" onclick="removeVersamento(${v.id})" style="padding:5px 10px" title="Elimina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
             </div>`
-          : `<button class="btn-d" onclick="removeVersamento(${v.id})" style="padding:5px 10px">&#x1F5D1;</button>`
+          : `<button class="btn-d" onclick="removeVersamento(${v.id})" style="padding:5px 10px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>`
         }
       </div>`;
     });
@@ -4277,17 +4278,17 @@ let presTab = 'prove';
 let presEditId = null; // id prova corrente nel modal
 
 const STATI_PRES = {
-  'P': {label:'Presente',      icon:'✅', color:'var(--green)',  bg:'var(--greenbg)'},
-  'A': {label:'Assente',       icon:'❌', color:'var(--red)',    bg:'var(--redbg)'},
-  'M': {label:'Malattia',      icon:'🏥', color:'var(--amber)',  bg:'var(--amberbg)'},
-  'L': {label:'Lavoro',        icon:'💼', color:'var(--blue)',   bg:'var(--bluebg)'},
-  'N': {label:'Non associato', icon:'⬜', color:'var(--gray)',   bg:'#f1f1f1'},
+  'P': {label:'Presente',      icon:'P', color:'var(--green)',  bg:'var(--greenbg)'},
+  'A': {label:'Assente',       icon:'A', color:'var(--red)',    bg:'var(--redbg)'},
+  'M': {label:'Malattia',      icon:'M', color:'var(--amber)',  bg:'var(--amberbg)'},
+  'L': {label:'Lavoro',        icon:'L', color:'var(--blue)',   bg:'var(--bluebg)'},
+  'N': {label:'Non associato', icon:'–', color:'var(--gray)',   bg:'#f1f1f1'},
 };
 const MESI_IT = ['','Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
 const PERIODI_DEF = [
-  {nome:'MISTERI',       icon:'🕯️',  mesiDa:1,  mesiA:4},
-  {nome:'ESTATE',        icon:'☀️',  mesiDa:5,  mesiA:8},
-  {nome:'SANTA CECILIA', icon:'🎶',  mesiDa:9,  mesiA:12},
+  {nome:'MISTERI',       icon:'',  mesiDa:1,  mesiA:4},
+  {nome:'ESTATE',        icon:'',  mesiDa:5,  mesiA:8},
+  {nome:'SANTA CECILIA', icon:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',  mesiDa:9,  mesiA:12},
 ];
 
 function initPresAnno(anno){
@@ -4298,7 +4299,7 @@ function renderPresenzeAnnoTabs(){
   const anni=[...new Set([ANNO,...Object.keys(presenze).map(Number)])].sort((a,b)=>b-a);
   document.getElementById('pres-anno-tabs').innerHTML=
     '<span style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:.08em;text-transform:uppercase">Anno:</span>'+
-    `<select onchange="selPresAnno(Number(this.value))" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===presAnnoSel?'selected':''}>${a}</option>`).join('') + `</select>` + (presAnnoSel!==ANNO?`<button onclick="eliminaAnno(presenze,${presAnnoSel},ANNO,()=>{presAnnoSel=ANNO;renderPresenze()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">🗑 Elimina anno</button>`:'')+
+    `<select onchange="selPresAnno(Number(this.value))" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===presAnnoSel?'selected':''}>${a}</option>`).join('') + `</select>` + (presAnnoSel!==ANNO?`<button onclick="eliminaAnno(presenze,${presAnnoSel},ANNO,()=>{presAnnoSel=ANNO;renderPresenze()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">Elimina anno</button>`:'')+
     `<button onclick="addPresAnno()" style="padding:8px 16px;border-radius:8px;border:2px dashed rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.4);font-size:12px">+ Anno</button>`;
 }
 function selPresAnno(a){presAnnoSel=a;renderPresenze();}
@@ -4388,11 +4389,11 @@ function apriPanPresenze(provaId, isNew){
   const mpDesc = document.getElementById('modal-pres-desc'); if(mpDesc) mpDesc.value = prova.descrizione||'';
 
   const opts = [
-    {k:'P', icon:'✅', label:'Presente'},
-    {k:'A', icon:'❌', label:'Assente'},
-    {k:'M', icon:'🏥', label:'Malattia'},
-    {k:'L', icon:'💼', label:'Lavoro'},
-    {k:'N', icon:'⬜', label:'Non associato'},
+    {k:'P', icon:'P', label:'Presente'},
+    {k:'A', icon:'A', label:'Assente'},
+    {k:'M', icon:'M', label:'Malattia'},
+    {k:'L', icon:'L', label:'Lavoro'},
+    {k:'N', icon:'–', label:'Non associato'},
   ];
 
   // Incluci ex-componenti che hanno presenze salvate
@@ -4610,7 +4611,7 @@ function renderProve(){
   if(elWrap) elWrap.style.display='';
   if(elCount) elCount.textContent = prove.length;
 
-  const statoIcon = {P:'✅',A:'❌',M:'🏥',L:'💼',N:'','':'—'};
+  const statoIcon = {P:'P',A:'A',M:'M',L:'L',N:'','':'—'};
   const inCancella = window._presModalitaCancella||false;
 
   // ── Lista prove: righe verticali dentro box scrollabile ──────────────────
@@ -4620,7 +4621,7 @@ function renderProve(){
       elList.innerHTML =
         '<div style="background:#7f1d1d;color:#fca5a5;font-size:12px;font-weight:700;'
         +'padding:8px 14px;display:flex;align-items:center;justify-content:space-between">'
-        +'<span>🗑 Clicca Elimina sulla prova da cancellare</span>'
+        +'<span>Clicca Elimina sulla prova da cancellare</span>'
         +'<button onclick="disattivaModalitaCancella()" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);'
         +'border-radius:6px;color:#fff;cursor:pointer;font-size:11px;padding:4px 12px">✕ Annulla</button>'
         +'</div>'
@@ -4629,7 +4630,7 @@ function renderProve(){
           +'padding:8px 14px;border-bottom:1px solid var(--border);background:#fff">'
           +'<span style="font-size:12px;font-weight:600">'+p.data.split('-').reverse().join('/')+' — '+esc(p.descrizione)+'</span>'
           +'<button onclick="cancellaProvaIdx('+i+')" style="background:#ef4444;border:none;border-radius:6px;'
-          +'color:#fff;cursor:pointer;font-size:11px;padding:4px 14px;font-weight:700;flex-shrink:0">🗑 Elimina</button>'
+          +'color:#fff;cursor:pointer;font-size:11px;padding:4px 14px;font-weight:700;flex-shrink:0">Elimina</button>'
           +'</div>'
         ).join('');
     } else {
@@ -4639,7 +4640,7 @@ function renderProve(){
           +'padding:7px 14px;border-bottom:1px solid var(--border);background:'+(i%2===0?'#fff':'#f9f7f2')+'">'
           +'<span style="font-size:12px;font-weight:600">'+p.data.split('-').reverse().join('/')+' — '+esc(p.descrizione)+'</span>'
           +'<button onclick="apriPanPresenze(window._proveCorrente['+i+'].id)" style="background:rgba(201,168,76,.2);border:1px solid var(--gold);'
-          +'border-radius:5px;cursor:pointer;font-size:12px;padding:3px 10px;color:var(--navy);flex-shrink:0">✏️ Modifica</button>'
+          +'border-radius:5px;cursor:pointer;font-size:12px;padding:3px 10px;color:var(--navy);flex-shrink:0">Modifica</button>'
           +'</div>'
         ).join('');
     }
@@ -4670,7 +4671,7 @@ function renderProve(){
   if(el) el.innerHTML = `<table class="reg-table">
     <thead><tr><th class="col-nome">Componente</th>${thDate}</tr></thead>
     <tbody>${righe}</tbody>
-    <tfoot><tr><td class="td-nome">✅ Presenti</td>${footTds}</tr></tfoot>
+    <tfoot><tr><td class="td-nome">Presenti</td>${footTds}</tr></tfoot>
   </table>`;
 }
 
@@ -4692,8 +4693,8 @@ function renderPresenzeServizi(){
   el.innerHTML=`<div class="table-scroll"><table>
     <thead><tr>
       <th>Data</th><th>Servizio</th><th>Luogo</th>
-      <th style="text-align:center">✅ Presenti</th>
-      <th style="text-align:center">❌ Assenti</th>
+      <th style="text-align:center">Presenti</th>
+      <th style="text-align:center">Assenti</th>
       <th>Chi era presente</th>
     </tr></thead>
     <tbody>${lista.map((sv,i)=>{
@@ -4705,7 +4706,7 @@ function renderPresenzeServizi(){
       const selectId = 'pres-sel-'+sv.id;
       const selectHtml = nomiArr.length===0 ? '<span style="color:var(--gray);font-size:11px">—</span>' :
         `<select id="${selectId}" style="width:100%;padding:4px 6px;border-radius:6px;border:1px solid var(--border);font-size:11px;background:#fff;color:var(--navy);cursor:pointer">
-          <option value="">👥 ${nomiArr.length} presenti...</option>
+          <option value="">${nomiArr.length} presenti...</option>
           ${nomiArr.map(n=>`<option disabled>${esc(n)}</option>`).join('')}
         </select>`;
       return `<tr style="background:${bg}">
@@ -4783,13 +4784,13 @@ function renderRiepilogoPresenze(){
         <thead><tr style="background:${colore}">
           <th style="color:#fff;text-align:left">Componente</th>
           <th style="color:#fff;text-align:left;width:80px">Strum.</th>
-          <th style="color:#fff;text-align:center;width:55px">✅ Pr.</th>
-          <th style="color:#fff;text-align:center;width:55px">❌ As.</th>
-          <th style="color:#fff;text-align:center;width:55px">🏥 Mal.</th>
-          <th style="color:#fff;text-align:center;width:55px">💼 Lav.</th>
+          <th style="color:#fff;text-align:center;width:55px">Pr.</th>
+          <th style="color:#fff;text-align:center;width:55px">As.</th>
+          <th style="color:#fff;text-align:center;width:55px">Mal.</th>
+          <th style="color:#fff;text-align:center;width:55px">Lav.</th>
           <th style="color:#fff;text-align:center;width:60px">Tot. Prove</th>
-          <th style="color:#fff;text-align:center;width:65px">✅ Serv.</th>
-          <th style="color:#fff;text-align:center;width:65px">❌ Serv.</th>
+          <th style="color:#fff;text-align:center;width:65px">Serv.</th>
+          <th style="color:#fff;text-align:center;width:65px">Serv.</th>
           <th style="color:#fff;text-align:right;width:80px">Compensi</th>
         </tr></thead>
         <tbody>${rows}</tbody>
@@ -4797,7 +4798,7 @@ function renderRiepilogoPresenze(){
     </div>`;
   }
 
-  let html = tabellaRiepilogo('Riepilogo Annuale '+presAnnoSel,'📊','var(--navy)',null);
+  let html = tabellaRiepilogo('Riepilogo Annuale '+presAnnoSel,'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>','var(--navy)',null);
   PERIODI_DEF.forEach(p=>{
     html += tabellaRiepilogo(p.nome, p.icon, '#374151', [p.mesiDa, p.mesiA]);
   });
@@ -4895,10 +4896,10 @@ function renderPiramide(){
     <div style="background:var(--white);border-radius:14px;box-shadow:0 4px 28px rgba(0,0,0,.12);padding:28px 24px 24px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
         <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--navy)">
-          🏛️ <span style="color:var(--gold)">Direttivo</span>
+          <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10 12 3l10 7Z"/></svg> <span style="color:var(--gold)">Direttivo</span>
           ${_dataIns ? _labelMandato : ''}
         </div>
-        <button class="btn-s" onclick="apriImpostazioni()" style="font-size:11px">✏️ Modifica</button>
+        <button class="btn-s" onclick="apriImpostazioni()" style="font-size:11px">Modifica</button>
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:0">
         ${livello(scheda('Presidente', direttivo['Presidente']??null, 180), 'linear-gradient(135deg,#b8892a,#e2c06e)', 240, true, false)}
@@ -4913,11 +4914,11 @@ function renderPiramide(){
   if(elDir){
     if(direttore){
       elDir.innerHTML = `<div style="text-align:center;padding:12px 0 4px;font-size:14px">
-        🎼 <span style="color:rgba(255,255,255,.6);font-weight:400">Direttore Artistico:</span>
+        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> <span style="color:rgba(255,255,255,.6);font-weight:400">Direttore Artistico:</span>
         <span style="font-weight:700;color:var(--goldl);margin-left:8px">${esc(direttore.cognome.toUpperCase())} ${esc(direttore.nome)}</span>
       </div>`;
     } else {
-      elDir.innerHTML = `<div style="text-align:center;padding:12px 0 4px;font-size:13px;color:rgba(255,255,255,.4);font-style:italic">🎼 Direttore Artistico: — Vacante —</div>`;
+      elDir.innerHTML = `<div style="text-align:center;padding:12px 0 4px;font-size:13px;color:rgba(255,255,255,.4);font-style:italic">Direttore Artistico: — Vacante —</div>`;
     }
   }
 }
@@ -4926,8 +4927,8 @@ function renderDashboard(){
   document.getElementById('dash-title').textContent = `Dashboard — ${ANNO}`;
   const lista = servizi[ANNO]||[];
   const cards = [
-    {icon:"🎷",label:"Totale Musicanti",val:componenti.length,sub:"Componenti",color:"var(--gold)"},
-    {icon:"🎼",label:"Servizi "+ANNO,val:lista.length,sub:"Anno corrente",color:"#60a5fa"},
+    {icon:"<svg viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-0.15em' aria-hidden='true'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>",label:"Totale Musicanti",val:componenti.length,sub:"Componenti",color:"var(--gold)"},
+    {icon:"<svg viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-0.15em' aria-hidden='true'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>",label:"Servizi "+ANNO,val:lista.length,sub:"Anno corrente",color:"#60a5fa"},
   ];
   document.getElementById('dash-stats').innerHTML = cards.map(c=>`
     <div class="stat-card" style="border-top:5px solid ${c.color}">
@@ -4957,7 +4958,7 @@ function caricaTariffario(input){
   const files = Array.from(input.files);
   if(!files.length) return;
   const status = document.getElementById('aci-upload-status');
-  status.textContent = `⏳ Caricamento ${files.length} file…`;
+  status.textContent = `Caricamento ${files.length} file…`;
   status.style.color = 'var(--gray)';
 
   const tuttiNuovi = [];
@@ -4966,7 +4967,7 @@ function caricaTariffario(input){
   function onCompletato(nuovi, nomeFile){
     tuttiNuovi.push(...nuovi);
     completati++;
-    status.textContent = `⏳ ${completati}/${files.length} file elaborati…`;
+    status.textContent = `${completati}/${files.length} file elaborati…`;
     if(completati === files.length){
       // Deduplicazione per marca+modello+anno
       const seen = new Set();
@@ -4976,7 +4977,7 @@ function caricaTariffario(input){
         seen.add(key); return true;
       });
       if(dedup.length === 0){
-        status.textContent = '⚠️ Nessun dato valido trovato nei file selezionati';
+        status.textContent = 'Nessun dato valido trovato nei file selezionati';
         status.style.color = 'var(--amber)';
         return;
       }
@@ -4985,7 +4986,7 @@ function caricaTariffario(input){
       dedup.forEach(v => ACI_VEICOLI.push(v));
       aggiornaViewTariffario(dedup.length);
       const nFile = files.length > 1 ? ` da ${files.length} file` : '';
-      status.textContent = `✅ ${dedup.length} modelli caricati${nFile}`;
+      status.textContent = `${dedup.length} modelli caricati${nFile}`;
       status.style.color = 'var(--green)';
     }
   }
@@ -5383,32 +5384,32 @@ async function aggiornaACIOnline(){
   }
   const statusEl = document.getElementById('aci-upload-status');
   const btn = document.getElementById('btn-aggiorna-aci');
-  const setBusy = (v) => { if(btn){ btn.disabled=v; btn.textContent=v?'⏳ Aggiornamento…':'🔄 Aggiorna Tabella ACI'; } };
+  const setBusy = (v) => { if(btn){ btn.disabled=v; btn.textContent=v?'Aggiornamento…':'Aggiorna Tabella ACI'; } };
 
   setBusy(true);
-  statusEl.textContent = '⏳ Connessione al sito ACI…'; statusEl.style.color='var(--gray)';
+  statusEl.textContent = 'Connessione al sito ACI…'; statusEl.style.color='var(--gray)';
 
   try {
     // 1. Scarica pagina ACI e trova tutti i link XLSX
     const page = await window.electron.fetchAciPdf('https://aci.gov.it/servizio/fringe-benefit/');
     if(!page.success){
       toast('Errore connessione ACI: '+(page.error||'rete non disponibile'), 'err');
-      statusEl.textContent='❌ Errore di connessione'; statusEl.style.color='#dc2626';
+      statusEl.textContent='Errore di connessione'; statusEl.style.color='#dc2626';
       setBusy(false); return;
     }
     if(!page.isHtml || !page.xlsxUrls || !page.xlsxUrls.length){
       toast('Nessun file XLSX trovato su aci.gov.it — la struttura del sito potrebbe essere cambiata.', 'warn');
-      statusEl.textContent='⚠️ Nessun file trovato sulla pagina ACI'; statusEl.style.color='var(--amber)';
+      statusEl.textContent='Nessun file trovato sulla pagina ACI'; statusEl.style.color='var(--amber)';
       setBusy(false); return;
     }
 
     const urls = page.xlsxUrls;
-    statusEl.textContent=`⏳ Trovati ${urls.length} file XLSX. Download in corso…`;
+    statusEl.textContent=`Trovati ${urls.length} file XLSX. Download in corso…`;
 
     // 2. Scarica e analizza ciascun file (tutti i fogli per coprire tutti i tipi carburante)
     const tuttiNuovi = [];
     for(let i=0; i<urls.length; i++){
-      statusEl.textContent=`⏳ Download file ${i+1}/${urls.length}…`;
+      statusEl.textContent=`Download file ${i+1}/${urls.length}…`;
       try {
         const r = await window.electron.fetchAciPdf(urls[i]);
         if(r.success && !r.isHtml && r.data){
@@ -5420,7 +5421,7 @@ async function aggiornaACIOnline(){
 
     if(!tuttiNuovi.length){
       toast('Nessun veicolo estratto. Il formato dei file ACI potrebbe essere cambiato.', 'warn');
-      statusEl.textContent='⚠️ Nessun veicolo estratto'; statusEl.style.color='var(--amber)';
+      statusEl.textContent='Nessun veicolo estratto'; statusEl.style.color='var(--amber)';
       setBusy(false); return;
     }
 
@@ -5438,12 +5439,12 @@ async function aggiornaACIOnline(){
     aggiornaViewTariffario(ACI_VEICOLI.length);
     autosave();
     toast(`✓ Tariffario ACI: ${aggiunti} nuovi veicoli, ${aggiornati} aggiornati (totale ${ACI_VEICOLI.length})`, 'ok');
-    statusEl.textContent=`✅ ${aggiunti} aggiunti, ${aggiornati} aggiornati — totale ${ACI_VEICOLI.length} veicoli`; statusEl.style.color='var(--green)';
+    statusEl.textContent=`${aggiunti} aggiunti, ${aggiornati} aggiornati — totale ${ACI_VEICOLI.length} veicoli`; statusEl.style.color='var(--green)';
 
   } catch(e){
     console.error('aggiornaACIOnline:', e);
     toast('Errore imprevisto: '+e.message, 'err');
-    statusEl.textContent='❌ Errore imprevisto'; statusEl.style.color='#dc2626';
+    statusEl.textContent='Errore imprevisto'; statusEl.style.color='#dc2626';
   } finally { setBusy(false); }
 }
 
@@ -5634,7 +5635,7 @@ async function esportaComponentiXlsx(){
       th{background:#16213e;color:#e2c06e;text-align:left;}
       tr:nth-child(even) td{background:#f9f7f2;}
     </style></head><body>
-    <h2>🎷 Elenco Componenti — Banda Musicale Città di Paceco</h2>
+    <h2>Elenco Componenti — Banda Musicale Città di Paceco</h2>
     <p style="font-size:9pt;color:#666;margin-bottom:10px">Generato il ${new Date().toLocaleDateString('it-IT')} — ${componenti.length} componenti</p>
     <table><thead><tr>${thHtml}</tr></thead><tbody>${rowsHtml}</tbody></table>
     <\/script>
@@ -5864,7 +5865,7 @@ function renderComponenti(){
         <td style="font-weight:600">${esc(c.nome)}</td>
         <td>${fd(c.dataNascita)}</td>
         <td>${esc(c.luogoNascita||'—')}</td>
-        <td>${badge(c.strumento, c.strumento==='Direttore'?'red':'blue')}${c.allievo?' '+badge('🎓 Allievo','purple'):''}</td>
+        <td>${badge(c.strumento, c.strumento==='Direttore'?'red':'blue')}${c.allievo?' '+badge('Allievo','purple'):''}</td>
         <td class="wrap" style="font-size:11px;color:var(--gray)">${(()=>{
           const src = c.tutore || c;
           const vm = src.veicoloManuale;
@@ -5881,9 +5882,9 @@ function renderComponenti(){
         <td style="font-size:12px">${esc(c.telefono||'—')}</td>
         <td>
           <div style="display:flex;gap:5px">
-            <button class="btn-ico" onclick="openCompDet(${c.id})" title="Dettagli">👁</button>
-            <button class="btn-ico" onclick="openCompForm(${c.id})" title="Modifica">✏️</button>
-            <button class="btn-ico red" onclick="deleteComp(${c.id})" title="Elimina">🗑</button>
+            <button class="btn-ico" onclick="openCompDet(${c.id})" title="Dettagli"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <button class="btn-ico" onclick="openCompForm(${c.id})" title="Modifica"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+            <button class="btn-ico red" onclick="deleteComp(${c.id})" title="Elimina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
           </div>
         </td>
       </tr>`).join('');
@@ -5982,7 +5983,7 @@ function openCompForm(id){
   const sel = document.getElementById('c-strumento');
   if(!sel.children.length) STRUMENTI.forEach(s=>{ const o=document.createElement('option'); o.value=o.textContent=s; sel.appendChild(o); });
   const c = id ? getC(id) : null;
-  document.getElementById('comp-form-title').innerHTML = `👤 ${id?'Modifica':'Nuovo'} <span class="acc">Componente</span>`;
+  document.getElementById('comp-form-title').innerHTML = `${id?'Modifica':'Nuovo'} <span class="acc">Componente</span>`;
   ['nome','cognome','luogonascita','cf','tel','email','residenza','comune','cap'].forEach(k=>{
     const fk = k==='cf'?'codiceFiscale':k==='tel'?'telefono':k==='luogonascita'?'luogoNascita':k==='datanascita'?'dataNascita':k;
     document.getElementById('c-'+k).value = c ? (c[fk]||c[k]||'') : '';
@@ -6227,7 +6228,7 @@ function openCompDet(id){
   if(c.docData){
     html += `<div class="detail-cell" style="grid-column:1/-1"><div class="detail-key">Documento d'Identità</div>`;
     if(/\.(jpg|jpeg|png)/i.test(c.docNome)) html+=`<img src="${c.docData}" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid var(--border);margin-top:8px"/>`;
-    else html+=`<a href="${c.docData}" download="${esc(c.docNome)}" style="color:var(--blue);font-size:13px;font-weight:600">📎 Scarica ${esc(c.docNome)}</a>`;
+    else html+=`<a href="${c.docData}" download="${esc(c.docNome)}" style="color:var(--blue);font-size:13px;font-weight:600">Scarica ${esc(c.docNome)}</a>`;
     html+='</div>';
   }
   document.getElementById('comp-det-grid').innerHTML = html;
@@ -6242,7 +6243,7 @@ function renderAnnoTabs(){
   const anni = [...new Set([ANNO,...Object.keys(servizi).map(Number)])].sort((a,b)=>b-a);
   document.getElementById('anno-tabs').innerHTML =
     `<span style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:.08em;text-transform:uppercase">Anno:</span>` +
-    `<select onchange="selAnno(Number(this.value))" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===annoSel?'selected':''}>${a}</option>`).join('') + `</select>` + (annoSel!==ANNO?`<button onclick="eliminaAnno(servizi,${annoSel},ANNO,()=>{annoSel=ANNO;renderServizi()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">🗑 Elimina anno</button>`:'') +
+    `<select onchange="selAnno(Number(this.value))" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===annoSel?'selected':''}>${a}</option>`).join('') + `</select>` + (annoSel!==ANNO?`<button onclick="eliminaAnno(servizi,${annoSel},ANNO,()=>{annoSel=ANNO;renderServizi()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">Elimina anno</button>`:'') +
     `<button onclick="addAnno()" style="padding:8px 16px;border-radius:8px;border:2px dashed rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.4);font-size:12px">+ Anno</button>`;
 }
 
@@ -6258,7 +6259,7 @@ function renderServizi(){
     `<div class="kpi-card" style="border-left:4px solid var(--blue)"><div class="kpi-val" style="color:var(--blue)">${lista.length}</div><div class="kpi-label">Servizi ${annoSel}</div></div>`;
   const sorted = [...lista].sort((a,b)=>a.data.localeCompare(b.data));
   document.getElementById('serv-tbody').innerHTML = sorted.length===0
-    ? `<tr><td colspan="10" style="text-align:center;color:var(--gray);padding:48px"><div style="font-size:28px;margin-bottom:8px">🎼</div><div style="font-weight:600">Nessun servizio per il ${annoSel}</div></td></tr>`
+    ? `<tr><td colspan="10" style="text-align:center;color:var(--gray);padding:48px"><div style="font-size:28px;margin-bottom:8px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><div style="font-weight:600">Nessun servizio per il ${annoSel}</div></td></tr>`
     : sorted.map(sv=>{
         const c=calcPaghe(Number(sv.importo),sv.spese,sv.presenti,sv.tipi||[],sv.arrotonda||false,sv.cassaPerc||10,sv.ivaCustom?(sv.ivaAliquota||10):0,sv.rettificaAllievi||0);
         const nM=sv.presenti.filter(p=>!p.allievo).length, nA=sv.presenti.filter(p=>p.allievo).length;
@@ -6281,10 +6282,10 @@ function renderServizi(){
           })()}</td>
           <td>
             <div style="display:flex;gap:5px">
-              <button class="btn-ico" onclick="openServDet(${sv.id})" title="Dettagli">👁</button>
-              <button class="btn-ico" onclick="apriRiepilogoServizio(${sv.id})" title="Riepilogo" style="color:var(--amber);border-color:var(--amber)">📋</button>
-              <button class="btn-ico" onclick="openServForm(${sv.id})" title="Modifica">✏️</button>
-              <button class="btn-ico red" onclick="deleteServ(${sv.id})" title="Elimina">🗑</button>
+              <button class="btn-ico" onclick="openServDet(${sv.id})" title="Dettagli"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              <button class="btn-ico" onclick="apriRiepilogoServizio(${sv.id})" title="Riepilogo" style="color:var(--amber);border-color:var(--amber)"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button>
+              <button class="btn-ico" onclick="openServForm(${sv.id})" title="Modifica"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+              <button class="btn-ico red" onclick="deleteServ(${sv.id})" title="Elimina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
             </div>
           </td>
         </tr>`;
@@ -6295,7 +6296,7 @@ function renderServizi(){
 function openServForm(id){
   editingServId = id;
   const sv = id ? (servizi[annoSel]||[]).find(s=>s.id===id) || Object.values(servizi).flat().find(s=>s.id===id) : null;
-  document.getElementById('serv-form-title').innerHTML = `🎼 ${id?'Modifica':'Nuovo'} <span class="acc">Servizio</span>`;
+  document.getElementById('serv-form-title').innerHTML = `${id?'Modifica':'Nuovo'} <span class="acc">Servizio</span>`;
   document.getElementById('s-num').value = sv ? sv.numProgressivo : ((servizi[annoSel]||[]).length+1);
   document.getElementById('s-nome').value = sv ? String(sv.nome||'').toUpperCase() : '';
   document.getElementById('s-luogo').value = sv ? String(sv.luogo||'').toUpperCase() : 'PACECO';
@@ -6369,7 +6370,7 @@ function renderTipiForm(){
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
         <span style="font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;flex-shrink:0">Tipo ${i+1}</span>
         <input class="inp" type="text" placeholder="es. Giro, Processione, Concerto…" value="${esc(t.tipo||'')}" oninput="updateTipo(${i},'tipo',this.value)" style="flex:1"/>
-        <button class="btn-d" style="padding:6px 10px;flex-shrink:0" onclick="removeTipo(${i})">🗑</button>
+        <button class="btn-d" style="padding:6px 10px;flex-shrink:0" onclick="removeTipo(${i})"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
       </div>
       <div style="display:grid;grid-template-columns:80px 100px 1fr;gap:8px;align-items:flex-end">
         <div>
@@ -6407,7 +6408,7 @@ function renderSpeseForm(){
           <input class="inp" value="${esc(sp.descrizione)}" placeholder="es. Carburante" oninput="updateSpesa(${sp.id},'descrizione',this.value)"/></div>
         <div><label class="lbl" style="margin-bottom:3px">Importo (€)</label>
           <input class="inp" type="number" min="0" step="0.01" value="${sp.importo}" oninput="updateSpesa(${sp.id},'importo',this.value)"/></div>
-        <button class="btn-d" style="padding:9px 10px;margin-top:22px" onclick="removeSpesa(${sp.id})">🗑</button>
+        <button class="btn-d" style="padding:9px 10px;margin-top:22px" onclick="removeSpesa(${sp.id})"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
       </div>`).join('');
 }
 
@@ -6508,7 +6509,7 @@ function renderPresentiForm(){
       <input type="checkbox" ${pres?'checked':''} onchange="togglePresente(${c.id})" style="accent-color:var(--gold);width:17px;height:17px;cursor:pointer"/>
       <div style="font-weight:${pres?700:400};color:${pres?'var(--navy)':'var(--gray)'};font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.cognome.toUpperCase())}<br>${esc(c.nome.toUpperCase())}</div>
       ${tipiChecks}
-      <div style="display:flex;justify-content:center">${pres?`<div style="display:flex;gap:4px;align-items:center">${c.strumento==='Direttore'?'<span style="padding:3px 8px;border-radius:20px;border:1px solid var(--red);background:var(--redbg);color:var(--red);font-size:10px;font-weight:700">🎼</span>':''}<button onclick="toggleAllievo(${c.id})" style="padding:3px 8px;border-radius:20px;border:1px solid ${all?'var(--purple)':'var(--green)'};background:${all?'var(--purplebg)':'var(--greenbg)'};color:${all?'var(--purple)':'var(--green)'};font-size:10px;font-weight:700;cursor:pointer">${all?'🎓':'🎵'}</button></div>`:'<span style="font-size:11px;color:#ccc">—</span>'}</div>
+      <div style="display:flex;justify-content:center">${pres?`<div style="display:flex;gap:4px;align-items:center">${c.strumento==='Direttore'?'<span style="padding:3px 8px;border-radius:20px;border:1px solid var(--red);background:var(--redbg);color:var(--red);font-size:10px;font-weight:700"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>':''}<button onclick="toggleAllievo(${c.id})" style="padding:3px 8px;border-radius:20px;border:1px solid ${all?'var(--purple)':'var(--green)'};background:${all?'var(--purplebg)':'var(--greenbg)'};color:${all?'var(--purple)':'var(--green)'};font-size:10px;font-weight:700;cursor:pointer">${all?'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>':'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'}</button></div>`:'<span style="font-size:11px;color:#ccc">—</span>'}</div>
       <div style="font-size:12px;color:${pres?'var(--navy)':'#ccc'};text-align:center">
         ${pres ? `<strong style="color:var(--green)">€ ${pagaLorda}</strong>` : '—'}
       </div>
@@ -6734,11 +6735,11 @@ function openServDet(id){
       <td style="text-align:center;color:var(--gray)">${i+1}</td>
       <td style="font-weight:600">${esc(cognome.toUpperCase())}</td>
       <td style="font-weight:600">${esc(nome.toUpperCase())}</td>
-      <td>${(strumento==='Direttore' ? badge('🎼 Direttore','red') : badge(p.allievo?'🎓 Allievo':'🎵 Musicante',p.allievo?'purple':'green'))}</td>
+      <td>${(strumento==='Direttore' ? badge('Direttore','red') : badge(p.allievo?'Allievo':'Musicante',p.allievo?'purple':'green'))}</td>
       <td style="font-weight:600;color:var(--gray)">€ ${pagaLorda}</td>
       <td style="text-align:center">
         ${quota>0
-          ? `<span style="background:var(--greenbg);color:var(--green);font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap">✅ € ${quota.toFixed(2)}</span>`
+          ? `<span style="background:var(--greenbg);color:var(--green);font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap">€ ${quota.toFixed(2)}</span>`
           : `<span style="color:#ccc;font-size:12px">—</span>`}
       </td>
       <td style="font-weight:700;color:var(--green)">€ ${pagaNetta}</td>
@@ -7235,21 +7236,21 @@ async function salvaDati(){
   const blob=new Blob([json],{type:'application/json'});
   const ts=new Date().toISOString().slice(0,10);
   if(_jsonFileHandle){
-    try{const w=await _jsonFileHandle.createWritable();await w.write(blob);await w.close();mostraIndicatore('✅ Salvato: '+_nomeFile,'#15803d');}
-    catch(e){mostraIndicatore('⚠️ Errore: '+e.message,'#dc2626');}
+    try{const w=await _jsonFileHandle.createWritable();await w.write(blob);await w.close();mostraIndicatore('Salvato: '+_nomeFile,'#15803d');}
+    catch(e){mostraIndicatore('Errore: '+e.message,'#dc2626');}
   }else if(_nomeFile){
     const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=_nomeFile;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
-    mostraIndicatore('✅ Salvato: '+_nomeFile,'#15803d');
+    mostraIndicatore('Salvato: '+_nomeFile,'#15803d');
   }else{
     const n='BandaPaceco_'+ts+'.json';
     if(window.showSaveFilePicker){
       try{const h=await window.showSaveFilePicker({suggestedName:n,types:[{description:'JSON',accept:{'application/json':['.json']}}],startIn:'downloads'});
         const w=await h.createWritable();await w.write(blob);await w.close();
-        _jsonFileHandle=h;_nomeFile=(await h.getFile()).name;aggiornaHeaderSalva();mostraIndicatore('✅ Salvato: '+_nomeFile,'#15803d');
-      }catch(e){if(e.name!=='AbortError')mostraIndicatore('⚠️ Errore: '+e.message,'#dc2626');}
+        _jsonFileHandle=h;_nomeFile=(await h.getFile()).name;aggiornaHeaderSalva();mostraIndicatore('Salvato: '+_nomeFile,'#15803d');
+      }catch(e){if(e.name!=='AbortError')mostraIndicatore('Errore: '+e.message,'#dc2626');}
     }else{
       const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
-      _nomeFile=n;aggiornaHeaderSalva();mostraIndicatore('✅ Salvato','#15803d');
+      _nomeFile=n;aggiornaHeaderSalva();mostraIndicatore('Salvato','#15803d');
     }
   }
 }
@@ -7292,7 +7293,7 @@ function scaricaBackupCsv(){
     const a = document.createElement('a'); a.href=url; a.download='BandaPaceco_Backup_'+ts+'.csv'; a.style.display='none';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(url), 3000);
-    mostraIndicatore('✅ Backup CSV scaricato', '#15803d');
+    mostraIndicatore('Backup CSV scaricato', '#15803d');
   } catch(e){ toast('Errore backup: '+e.message, 'err'); }
 }
 
@@ -7464,7 +7465,7 @@ function esportaBackup(){
   const a = document.createElement('a'); a.href=url; a.download='BandaPaceco_Backup_'+new Date().toISOString().slice(0,10)+'.csv'; a.style.display='none';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(()=>URL.revokeObjectURL(url), 3000);
-  mostraIndicatore('✅ Backup CSV esportato', '#15803d');
+  mostraIndicatore('Backup CSV esportato', '#15803d');
 }
 
 function importaBackup(){
@@ -7673,7 +7674,7 @@ function importaBackupFile(input){
       if(typeof renderDivise==='function') renderDivise();
       if(typeof renderModulistica==='function') renderModulistica();
       autosave();
-      mostraIndicatore('✅ Backup importato (dati sostituiti)', '#15803d');
+      mostraIndicatore('Backup importato (dati sostituiti)', '#15803d');
     } catch(err){
       toast('Errore nel file CSV: ' + err.message, 'err');
     }
@@ -7896,7 +7897,7 @@ async function buildXlsxWorkbook(){
   return result;
 }
 
-function aggiornaHeaderSalva(){const ind=document.getElementById('autosave-indicator');if(ind)ind.textContent=_nomeFile?'📁 '+_nomeFile:'';}
+function aggiornaHeaderSalva(){const ind=document.getElementById('autosave-indicator');if(ind)ind.textContent=_nomeFile?''+_nomeFile:'';}
 function apriFileJson(skipConfirm){
   if(window.showOpenFilePicker){
     showOpenFilePicker({types:[{description:'JSON',accept:{'application/json':['.json']}}],multiple:false})
@@ -7912,7 +7913,7 @@ function apriFileJson(skipConfirm){
         try{localStorage.setItem(STORAGE_KEY,JSON.stringify(raccogliDati()));}catch(e){}
 
         aggiornaPulsanteGDrive();
-        aggiornaHeaderSalva();mostraIndicatore('✅ Dati caricati','#15803d');
+        aggiornaHeaderSalva();mostraIndicatore('Dati caricati','#15803d');
       }catch(err){toast('Errore: '+err.message,'err');_jsonFileHandle=null;_nomeFile=null;}
     }).catch(e=>{if(e.name!=='AbortError')toast('Errore: '+e.message,'err');});
   }else{document.getElementById('carica-file').click();}
@@ -7934,7 +7935,7 @@ function caricaDati(input){
       renderQuote();
       if(typeof renderRimborsi==='function') renderRimborsi();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(raccogliDati())); } catch(e){}
-      mostraIndicatore('✅ Dati caricati', '#15803d');
+      mostraIndicatore('Dati caricati', '#15803d');
     } catch(err){
       toast('Errore nel caricamento: ' + err.message, 'err');
     }
@@ -7951,7 +7952,7 @@ function mostraBannerAutosalvataggio(errore){
     b.style.cssText='position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:99998;padding:7px 14px;border-radius:999px;font:700 12px/1.2 Lato,system-ui,sans-serif;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .3s,transform .3s;white-space:nowrap';
     document.body.appendChild(b);
   }
-  b.textContent=errore?('⚠ Autosalvataggio non riuscito'+(errore===true?'':': '+errore)):'✓ Autosalvataggio eseguito';
+  b.textContent=errore?('Autosalvataggio non riuscito'+(errore===true?'':': '+errore)):'✓ Autosalvataggio eseguito';
   b.style.background=errore?'#b91c1c':'#15803d';
   b.style.opacity='1';b.style.transform='translate(-50%,0)';
   clearTimeout(mostraBannerAutosalvataggio._t);
@@ -8570,7 +8571,7 @@ function renderDateList(){
   cont.innerHTML=tempDate.map((iso,i)=>{
     const [y,m,d]=iso.split('-');
     return `<span style="display:inline-flex;align-items:center;gap:4px;background:var(--gold-dim,rgba(201,168,76,.18));color:var(--navy);border:1px solid rgba(201,168,76,.4);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600">
-      📅 ${d}/${m}/${y}
+      ${d}/${m}/${y}
       <button onclick="rimuoviData(${i})" style="background:none;border:none;cursor:pointer;color:var(--gray);font-size:14px;padding:0 0 0 4px;line-height:1">✕</button>
     </span>`;
   }).join('');
@@ -8590,8 +8591,8 @@ function renderRow(node, level){
       <div style="display:flex;gap:4px;flex-shrink:0;margin-left:8px">
         ${i>0?`<button class="btn-ico" onclick="sposta('cat',${i},-1)" title="Su">▲</button>`:''}
         ${i<modCategorie.length-1?`<button class="btn-ico" onclick="sposta('cat',${i},1)" title="Giù">▼</button>`:''}
-        <button class="btn-ico" onclick="rinominaCategoria(${i})" title="Rinomina">✏️</button>
-        <button class="btn-ico red" onclick="eliminaCategoria(${i})" title="Elimina">🗑</button>
+        <button class="btn-ico" onclick="rinominaCategoria(${i})" title="Rinomina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button class="btn-ico red" onclick="eliminaCategoria(${i})" title="Elimina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
       </div>
     </div>`
     +node.children.map(ch=>renderRow(ch,level+1)).join('');
@@ -8654,7 +8655,7 @@ function toggleVeicoloManuale(pfx){
 function autosave(){
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(raccogliDati()));
-    mostraIndicatore('💾 Autosalvato', 'rgba(255,255,255,.4)');
+    mostraIndicatore('Autosalvato', 'rgba(255,255,255,.4)');
   } catch(e){}
   // Se autosalvataggio Drive attivo, salva anche su Drive (con debounce per non sovraccaricare)
   if(gDriveToken && _appAttiva && typeof utenteCorrente!=='undefined' && utenteCorrente){
@@ -8687,7 +8688,7 @@ function caricaLocalStorage(){
     if(!data || !data.componenti) return false;
     ripristinaDati(data);
     const ts = data.dataBackup ? new Date(data.dataBackup).toLocaleString('it-IT') : '—';
-    mostraIndicatore('♻️ Ripristinato ' + ts, 'rgba(255,255,255,.5)');
+    mostraIndicatore('Ripristinato ' + ts, 'rgba(255,255,255,.5)');
     return true;
   } catch(e){ return false; }
 }
@@ -8752,7 +8753,7 @@ function apriComodato(cid){
     _comodatoCid = Number(cid);
     const c = getC(_comodatoCid);
     const titEl = document.getElementById('comodato-title');
-    if(titEl) titEl.innerHTML = '📄 <span class="acc">Comodato</span> — ' + (c ? esc(c.cognome+' '+c.nome) : '(sconosciuto)');
+    if(titEl) titEl.innerHTML = '<span class="acc">Comodato</span> — ' + (c ? esc(c.cognome+' '+c.nome) : '(sconosciuto)');
     _aggiornaStatoComodato();
     const m = document.getElementById('modal-comodato');
     if(m){ m.classList.add('open'); } else { toast('Modal non trovato','err'); }
@@ -8769,11 +8770,11 @@ function _aggiornaStatoComodato(){
   const btnEl = document.getElementById('comodato-btn-elimina');
   if(co.driveFileId){
     stato.style.background='var(--greenbg)'; stato.style.color='var(--green)'; stato.style.border='1px solid var(--green)';
-    stato.textContent = '✅ PDF salvato su Drive';
+    stato.textContent = 'PDF salvato su Drive';
     if(btnEl) btnEl.disabled=false;
   } else {
     stato.style.background='#fef9e7'; stato.style.color='#b7791f'; stato.style.border='1px solid #f6c94a';
-    stato.textContent = '⚠️ Non ancora salvato su Drive';
+    stato.textContent = 'Non ancora salvato su Drive';
     if(btnEl) btnEl.disabled=true;
   }
   // Preview firme
@@ -8788,7 +8789,7 @@ function _aggiornaStatoComodato(){
 // ── FIRMA ──────────────────────────────────────────────────────────────────
 function apriFirma(target){
   _firmaTarget = target;
-  document.getElementById('firma-modal-title').textContent = target==='comp' ? '✍️ Firma Componente' : '✍️ Firma Presidente';
+  document.getElementById('firma-modal-title').textContent = target==='comp' ? 'Firma Componente' : 'Firma Presidente';
   const modal = document.getElementById('modal-firma');
   modal.style.display='flex';
   const canvas = document.getElementById('firma-canvas');
@@ -9042,7 +9043,7 @@ async function salvaComodatoPDF(){
     autosave();
     _aggiornaStatoComodato();
     renderDivise();
-    toast('✅ Comodato salvato su Drive: '+nomeFile);
+    toast('Comodato salvato su Drive: '+nomeFile);
   }catch(err){
     toast('Errore Drive: '+(err.message||err),'err');
   }
@@ -9120,7 +9121,7 @@ function renderDivise(){
 
   document.getElementById('div-tbody').innerHTML = sorted.length===0
     ? `<tr><td colspan="${3+([...invInd,...estInd].length*2)}" style="text-align:center;padding:40px;color:var(--gray)">
-        <div style="font-size:24px;margin-bottom:8px">👔</div>
+        <div style="font-size:24px;margin-bottom:8px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2Z"/></svg></div>
         <div style="font-weight:600">Nessun componente aggiunto alle divise</div>
       </td></tr>`
     : sorted.map(dc=>{
@@ -9141,7 +9142,7 @@ function renderDivise(){
           ${cells}
           <td style="${tdStyle}${rowBg}text-align:left;max-width:160px">${esc(dc.note||'')}</td>
           <td style="${tdStyle}${rowBg}text-align:center" onclick="event.stopPropagation()">
-            <button onclick="apriComodato(${dc.componenteId})" style="padding:5px 10px;border-radius:6px;border:1px solid ${hasCom?'var(--green)':'var(--gold)'};background:${hasCom?'var(--greenbg)':'rgba(201,168,76,.12)'};color:${hasCom?'var(--green)':'var(--navy)'};cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap" title="Modulo Comodato Divise">${hasCom?'📄 Firmato':'📄 Comodato'}</button>
+            <button onclick="apriComodato(${dc.componenteId})" style="padding:5px 10px;border-radius:6px;border:1px solid ${hasCom?'var(--green)':'var(--gold)'};background:${hasCom?'var(--greenbg)':'rgba(201,168,76,.12)'};color:${hasCom?'var(--green)':'var(--navy)'};cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap" title="Modulo Comodato Divise">${hasCom?'Firmato':'Comodato'}</button>
           </td>
         </tr>`;
       }).join('');
@@ -9161,7 +9162,7 @@ function apriPannelloIndumenti(){
   _editIndId = null;
   document.getElementById('ind-nome').value = '';
   document.getElementById('ind-cat').value  = 'invernale';
-  document.getElementById('ind-btn-salva').textContent = '➕ Aggiungi';
+  document.getElementById('ind-btn-salva').textContent = 'Aggiungi';
   renderListaIndumenti();
   openModal('modal-indumenti-panel');
 }
@@ -9176,27 +9177,27 @@ function renderListaIndumenti(){
   const est = diviseIndumenti.filter(i=>i.categoria==='estiva');
   let html = '';
   if(inv.length){
-    html += `<div style="padding:6px 12px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#1d4ed8">🧥 Invernale</div>`;
+    html += `<div style="padding:6px 12px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#1d4ed8">Invernale</div>`;
     inv.forEach(ind=>{
       const sel = _editIndId===ind.id;
       html += `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);background:${sel?'var(--bluebg)':''}">
         <span style="font-size:13px;font-weight:${sel?700:400};color:var(--navy)">${esc(ind.nome)}</span>
         <div style="display:flex;gap:6px">
-          <button class="btn-ico" onclick="modificaIndumento(${ind.id})" title="Modifica">✏️</button>
-          <button class="btn-ico red" onclick="eliminaIndumento(${ind.id})" title="Elimina">🗑</button>
+          <button class="btn-ico" onclick="modificaIndumento(${ind.id})" title="Modifica"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+          <button class="btn-ico red" onclick="eliminaIndumento(${ind.id})" title="Elimina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
         </div>
       </div>`;
     });
   }
   if(est.length){
-    html += `<div style="padding:6px 12px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#0891b2">👕 Estiva</div>`;
+    html += `<div style="padding:6px 12px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#0891b2">Estiva</div>`;
     est.forEach(ind=>{
       const sel = _editIndId===ind.id;
       html += `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);background:${sel?'var(--bluebg)':''}">
         <span style="font-size:13px;font-weight:${sel?700:400};color:var(--navy)">${esc(ind.nome)}</span>
         <div style="display:flex;gap:6px">
-          <button class="btn-ico" onclick="modificaIndumento(${ind.id})" title="Modifica">✏️</button>
-          <button class="btn-ico red" onclick="eliminaIndumento(${ind.id})" title="Elimina">🗑</button>
+          <button class="btn-ico" onclick="modificaIndumento(${ind.id})" title="Modifica"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+          <button class="btn-ico red" onclick="eliminaIndumento(${ind.id})" title="Elimina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
         </div>
       </div>`;
     });
@@ -9210,7 +9211,7 @@ function modificaIndumento(id){
   _editIndId = id;
   document.getElementById('ind-nome').value = ind.nome;
   document.getElementById('ind-cat').value  = ind.categoria;
-  document.getElementById('ind-btn-salva').textContent = '💾 Salva';
+  document.getElementById('ind-btn-salva').textContent = 'Salva';
   renderListaIndumenti();
 }
 
@@ -9219,7 +9220,7 @@ async function eliminaIndumento(id){
   if(!await showConfirm('Eliminare "'+ind.nome+'"? Verrà rimosso anche dalle divise dei componenti.')) return;
   diviseIndumenti = diviseIndumenti.filter(i=>i.id!==id);
   diviseComponenti.forEach(dc=>{ if(dc.indumenti) delete dc.indumenti[id]; });
-  if(_editIndId===id){ _editIndId=null; document.getElementById('ind-nome').value=''; document.getElementById('ind-btn-salva').textContent='➕ Aggiungi'; }
+  if(_editIndId===id){ _editIndId=null; document.getElementById('ind-nome').value=''; document.getElementById('ind-btn-salva').textContent='Aggiungi'; }
   renderListaIndumenti();
   renderDivise();
   autosave();
@@ -9233,7 +9234,7 @@ function salvaIndumento(){
     const idx = diviseIndumenti.findIndex(i=>i.id===_editIndId);
     if(idx>=0) diviseIndumenti[idx] = {...diviseIndumenti[idx], nome, categoria:cat};
     _editIndId = null;
-    document.getElementById('ind-btn-salva').textContent = '➕ Aggiungi';
+    document.getElementById('ind-btn-salva').textContent = 'Aggiungi';
   } else {
     diviseIndumenti.push({id: Date.now(), nome, categoria: cat});
   }
@@ -9445,7 +9446,7 @@ function renderPrelievi(){
   const tabsEl = document.getElementById('prel-anno-tabs');
   if(tabsEl) tabsEl.innerHTML =
     '<span style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:.08em;text-transform:uppercase">Anno:</span>' +
-    `<select onchange="prelAnnoSel=Number(this.value);renderPrelievi()" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===prelAnnoSel?'selected':''}>${a}</option>`).join('') + `</select>` + (prelAnnoSel!==ANNO?`<button onclick="eliminaAnno(prelievi,${prelAnnoSel},ANNO,()=>{prelAnnoSel=ANNO;renderPrelievi()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">🗑 Elimina anno</button>`:'') +
+    `<select onchange="prelAnnoSel=Number(this.value);renderPrelievi()" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===prelAnnoSel?'selected':''}>${a}</option>`).join('') + `</select>` + (prelAnnoSel!==ANNO?`<button onclick="eliminaAnno(prelievi,${prelAnnoSel},ANNO,()=>{prelAnnoSel=ANNO;renderPrelievi()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">Elimina anno</button>`:'') +
     `<button onclick="addPrelAnno()" style="padding:8px 16px;border-radius:8px;border:2px dashed rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.4);font-size:12px">+ Anno</button>`;
   const annoEl = document.getElementById('prel-kpi-anno');
   if(annoEl) annoEl.textContent = prelAnnoSel;
@@ -9569,7 +9570,7 @@ function renderFatture(){
   if(tabsEl) tabsEl.innerHTML=
     '<span style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:.08em;text-transform:uppercase">Anno:</span>' +
     `<select onchange="fattAnnoSel=Number(this.value);renderFatture()" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer">` + anni.map(a=>`<option value="${a}" ${a===fattAnnoSel?'selected':''}>${a}</option>`).join('') + `</select>` +
-    (fattAnnoSel!==ANNO?`<button onclick="eliminaAnno(fatture,${fattAnnoSel},ANNO,()=>{fattAnnoSel=ANNO;renderFatture()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">🗑 Elimina anno</button>`:'') +
+    (fattAnnoSel!==ANNO?`<button onclick="eliminaAnno(fatture,${fattAnnoSel},ANNO,()=>{fattAnnoSel=ANNO;renderFatture()})" style="padding:6px 10px;border-radius:8px;border:none;background:rgba(220,38,38,.7);color:#fff;cursor:pointer;font-size:12px">Elimina anno</button>`:'') +
     `<button onclick="addFattAnno()" style="padding:8px 16px;border-radius:8px;border:2px dashed rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.4);font-size:12px">+ Anno</button>`;
 
   const annoEl=document.getElementById('fatt-kpi-anno');
@@ -9604,7 +9605,7 @@ function renderFatture(){
             <td>${f.data?f.data.split('-').reverse().join('/'):'—'}</td>
             <td style="text-align:right;font-weight:700;color:${f.quietanzata?'var(--green)':'var(--navy)'}">€ ${Number(f.importo||0).toFixed(2)}</td>
             <td style="text-align:center">${f.quietanzata
-              ?'<span style="background:var(--greenbg);color:var(--green);font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px">✅ Quietanzata</span>'
+              ?'<span style="background:var(--greenbg);color:var(--green);font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px">Quietanzata</span>'
               :'<span style="color:#ccc;font-size:12px">—</span>'}</td>
           </tr>`;
         }).join('');
@@ -9829,13 +9830,13 @@ function _renderModFiles(files,path,pl){
     const extColor=ext==='PDF'?'#dc2626':ext==='DOCX'||ext==='DOC'?'#2563eb':ext==='XLSX'||ext==='XLS'?'#16a34a':'#6b7280';
     const dim=f.dimensione>1048576?(f.dimensione/1048576).toFixed(1)+' MB':(f.dimensione/1024).toFixed(0)+' KB';
     h+=`<tr style="background:${bg}">
-      <td style="padding:9px 12px;padding-left:${pl}px;font-size:13px;font-weight:600;min-width:0;max-width:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📄 ${esc(f.nome)}</td>
+      <td style="padding:9px 12px;padding-left:${pl}px;font-size:13px;font-weight:600;min-width:0;max-width:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f.nome)}</td>
       <td style="padding:9px 8px;text-align:center"><span style="background:${extColor}20;color:${extColor};font-size:10px;font-weight:700;padding:2px 5px;border-radius:4px">${ext}</span></td>
       <td style="padding:9px 8px;text-align:center;font-size:12px;color:var(--gray)">${dim}</td>
       <td style="padding:9px 8px;text-align:center;font-size:12px;color:var(--gray)">${f.data||'—'}</td>
       <td style="padding:9px 8px;text-align:center"><div style="display:flex;gap:4px;justify-content:center">
-        <button class="btn-ico" onclick="scaricaModFile('${ep}','${f.id}')" title="Scarica">⬇️</button>
-        <button class="btn-ico red" onclick="eliminaModFile('${ep}','${f.id}')" title="Elimina">🗑</button>
+        <button class="btn-ico" onclick="scaricaModFile('${ep}','${f.id}')" title="Scarica"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></button>
+        <button class="btn-ico red" onclick="eliminaModFile('${ep}','${f.id}')" title="Elimina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
       </div></td>
     </tr>`;
   });
@@ -9861,11 +9862,11 @@ function _renderModNodeContent(node,cerca,depth){
     h+=`<div style="border-top:1px solid var(--border)">
       <div style="display:flex;align-items:center;gap:8px;padding:9px 12px;padding-left:${cpl}px;background:rgba(201,168,76,.07);cursor:pointer" onclick="toggleModFolder('${cep}')">
         <span id="marrow-${cid}" style="font-size:11px">▶</span>
-        <span style="flex:1;font-weight:700;font-size:13px;color:var(--navy)">📁 ${esc(child.name)} <span style="font-weight:400;font-size:10px;opacity:.6;margin-left:4px">${cnt} file</span></span>
+        <span style="flex:1;font-weight:700;font-size:13px;color:var(--navy)">${esc(child.name)} <span style="font-weight:400;font-size:10px;opacity:.6;margin-left:4px">${cnt} file</span></span>
         <label style="cursor:pointer;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.35);padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;color:var(--navy)" onclick="event.stopPropagation()">
-          📤<input type="file" multiple style="display:none" onchange="uploadDiretto(event,'${cep}')"/>
+          <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg><input type="file" multiple style="display:none" onchange="uploadDiretto(event,'${cep}')"/>
         </label>
-        <button style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;color:var(--navy);cursor:pointer" onclick="event.stopPropagation();aggiungiSottocat('${cep}')">📂+</button>
+        <button style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;color:var(--navy);cursor:pointer" onclick="event.stopPropagation();aggiungiSottocat('${cep}')">+</button>
       </div>
       <div id="mfolder-${cid}" style="display:none">
         ${_renderModNodeContent(child,cerca,depth+1)}
@@ -9894,14 +9895,14 @@ function renderModulistica(){
       <div class="card-head" style="background:linear-gradient(135deg,var(--navy),var(--navy3));cursor:pointer" onclick="toggleModFolder('${ep}')">
         <span class="card-title" style="display:flex;align-items:center;gap:8px">
           <span id="marrow-${id}" style="font-size:11px">▶</span>
-          🗂 <span class="acc">${esc(node.name)}</span>
+          <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> <span class="acc">${esc(node.name)}</span>
           <span style="font-size:11px;opacity:.6;font-weight:400;margin-left:2px">${cnt} file</span>
         </span>
         <div style="display:flex;gap:6px;align-items:center">
           <label style="cursor:pointer;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;color:#fff" onclick="event.stopPropagation()">
-            📤 File<input type="file" multiple style="display:none" onchange="uploadDiretto(event,'${ep}')"/>
+            File<input type="file" multiple style="display:none" onchange="uploadDiretto(event,'${ep}')"/>
           </label>
-          <button style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;cursor:pointer" onclick="event.stopPropagation();aggiungiSottocat('${ep}')" title="Nuova sottocartella">📂+</button>
+          <button style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;cursor:pointer" onclick="event.stopPropagation();aggiungiSottocat('${ep}')" title="Nuova sottocartella">+</button>
         </div>
       </div>
       <div id="mfolder-${id}" style="display:none">
@@ -9962,7 +9963,7 @@ function salvaFile(){
       if(gDriveToken) driveUploadSectionFile('modulistica',cat,_fModM).catch(()=>{});
       done++;
       if(done===files.length){
-        if(pr) pr.textContent = `✅ ${done} file caricati`;
+        if(pr) pr.textContent = `${done} file caricati`;
         closeModal('modal-upload-file');
         renderModulistica();
         autosave();
@@ -10025,8 +10026,8 @@ function renderListaCat(){
       <div style="display:flex;gap:4px;flex-shrink:0;margin-left:8px">
         ${i>0?`<button class="btn-ico" onclick="sposta('cat',${i},-1)" title="Su">▲</button>`:''}
         ${i<modCategorie.length-1?`<button class="btn-ico" onclick="sposta('cat',${i},1)" title="Giù">▼</button>`:''}
-        <button class="btn-ico" onclick="rinominaCategoria(${i})" title="Rinomina">✏️</button>
-        <button class="btn-ico red" onclick="eliminaCategoria(${i})" title="Elimina">🗑</button>
+        <button class="btn-ico" onclick="rinominaCategoria(${i})" title="Rinomina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button class="btn-ico red" onclick="eliminaCategoria(${i})" title="Elimina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
       </div>
     </div>`
     +node.children.map(ch=>renderRow(ch,level+1)).join('');
@@ -10139,11 +10140,11 @@ function renderPartiture(){
     const hasFiles=files.length>0;
     html+=`<div class="card" style="margin-bottom:18px">
       <div class="card-head" style="background:linear-gradient(135deg,var(--navy),var(--navy3))">
-        <span class="card-title">🎵 <span class="acc">${esc(cat)}</span>
+        <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> <span class="acc">${esc(cat)}</span>
           <span style="font-size:11px;opacity:.6;margin-left:8px">${files.length} file</span>
         </span>
         <label style="cursor:pointer;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;color:#fff">
-          📤 Aggiungi<input type="file" multiple style="display:none" onchange="uploadDirettoPar(event,'${esc(cat)}')"/>
+          Aggiungi<input type="file" multiple style="display:none" onchange="uploadDirettoPar(event,'${esc(cat)}')"/>
         </label>
       </div>
       <div style="padding:${hasFiles?'0':'16px 20px'}">`;
@@ -10170,8 +10171,8 @@ function renderPartiture(){
           <td style="padding:10px 12px;text-align:center;font-size:12px;color:var(--gray)">${f.data||'—'}</td>
           <td style="padding:10px 12px;text-align:center">
             <div style="display:flex;gap:5px;justify-content:center">
-              <button class="btn-ico" onclick="scaricaParFile('${cat}','${f.id}')" title="Scarica">⬇️</button>
-              <button class="btn-ico red" onclick="eliminaParFile('${cat}','${f.id}')" title="Elimina">🗑</button>
+              <button class="btn-ico" onclick="scaricaParFile('${cat}','${f.id}')" title="Scarica"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></button>
+              <button class="btn-ico red" onclick="eliminaParFile('${cat}','${f.id}')" title="Elimina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
             </div>
           </td>
         </tr>`;
@@ -10226,7 +10227,7 @@ function salvaFilePar(){
       partiture[cat].push(_fParM);
       if(gDriveToken) driveUploadSectionFile('partiture',cat,_fParM).catch(()=>{});
       done++;
-      if(done===files.length){ if(pr) pr.textContent=`✅ ${done} file caricati`; closeModal('modal-upload-par'); renderPartiture(); autosave(); }
+      if(done===files.length){ if(pr) pr.textContent=`${done} file caricati`; closeModal('modal-upload-par'); renderPartiture(); autosave(); }
     };
     reader.readAsDataURL(file);
   });
@@ -10259,8 +10260,8 @@ function renderListaCatPar(){
       <div style="display:flex;gap:6px">
         ${i>0?`<button class="btn-ico" onclick="spostaPar(${i},-1)" title="Su">▲</button>`:''}
         ${i<partCategorie.length-1?`<button class="btn-ico" onclick="spostaPar(${i},1)" title="Giù">▼</button>`:''}
-        <button class="btn-ico" onclick="rinominaCategoriaPar(${i})" title="Rinomina">✏️</button>
-        <button class="btn-ico red" onclick="eliminaCategoriaPar(${i})" title="Elimina">🗑</button>
+        <button class="btn-ico" onclick="rinominaCategoriaPar(${i})" title="Rinomina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button class="btn-ico red" onclick="eliminaCategoriaPar(${i})" title="Elimina"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
       </div>
     </div>`).join('');
 }
@@ -10325,7 +10326,7 @@ function apriRiepilogoServizio(id){
       <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:6px">Riepilogo Servizio</div>
       <div style="font-size:13px;color:var(--gray);margin-bottom:24px">${esc(sv.nome)} — ${formatDateMultiple(sv.dateMultiple||[sv.data])}</div>
       <div style="display:flex;gap:12px;justify-content:center">
-        <button onclick="stampaRiepilogoServizio(${id},'pdf')" style="padding:12px 24px;border-radius:10px;border:none;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;font-family:Lato,sans-serif;font-size:13px;font-weight:700;cursor:pointer">🖨️ PDF</button>
+        <button onclick="stampaRiepilogoServizio(${id},'pdf')" style="padding:12px 24px;border-radius:10px;border:none;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;font-family:Lato,sans-serif;font-size:13px;font-weight:700;cursor:pointer">PDF</button>
         <button onclick="document.getElementById('modal-riepilogo-scelta').remove()" style="padding:12px 20px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--navy);font-family:Lato,sans-serif;font-size:13px;cursor:pointer">Annulla</button>
       </div>
     </div>`;
@@ -10466,7 +10467,7 @@ function _riepilogoPdf(d){
   <div class="title-box">
     <div class="serv-num">Servizio N° ${pad2(sv.numProgressivo)}</div>
     <div class="serv-nome">${e(sv.nome)}</div>
-    <div class="serv-data">📅 ${formatDateMultiple(sv.dateMultiple||[sv.data])} &nbsp;&nbsp; 📍 ${e(sv.luogo)}</div>
+    <div class="serv-data">${formatDateMultiple(sv.dateMultiple||[sv.data])} &nbsp;&nbsp; ${e(sv.luogo)}</div>
   </div>
   <div class="kpi-row">
     <div class="kpi"><div class="val">€ ${Number(sv.importo)}</div><div class="lbl">Importo lordo</div></div>
@@ -10664,7 +10665,7 @@ function closeMobExtra(){
 <div class="modal" id="modal-vers" onclick="closeOnBg(event,'modal-vers')">
   <div class="modal-box" style="max-width:500px">
     <div class="card-head">
-      <span class="card-title" id="vers-title">&#x1F4B0; <span class="acc">Versamenti</span></span>
+      <span class="card-title" id="vers-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> <span class="acc">Versamenti</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-vers')">&#x2715;</button>
     </div>
     <div class="modal-body" id="vers-body"></div>
@@ -10678,20 +10679,20 @@ function closeMobExtra(){
 <div class="modal" id="modal-backup" onclick="closeOnBg(event,'modal-backup')">
   <div class="modal-box" style="max-width:420px">
     <div class="card-head">
-      <span class="card-title">💾 <span class="acc">Backup</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> <span class="acc">Backup</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-backup')">&#x2715;</button>
     </div>
     <div class="modal-body" style="padding:28px">
       <div style="display:flex;flex-direction:column;gap:16px">
         <button onclick="esportaBackup()" style="display:flex;align-items:center;gap:14px;padding:20px 24px;background:linear-gradient(135deg,var(--green),#16a34a);border:none;border-radius:12px;color:#fff;font-family:Lato,sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.15)">
-          <span style="font-size:28px">📤</span>
+          <span style="font-size:28px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg></span>
           <div style="text-align:left">
             <div>Esporta in CSV</div>
             <div style="font-size:11px;font-weight:400;opacity:0.85">Scarica i dati in formato CSV</div>
           </div>
         </button>
         <button onclick="importaBackup()" style="display:flex;align-items:center;gap:14px;padding:20px 24px;background:linear-gradient(135deg,var(--blue),#1d4ed8);border:none;border-radius:12px;color:#fff;font-family:Lato,sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.15)">
-          <span style="font-size:28px">📥</span>
+          <span style="font-size:28px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
           <div style="text-align:left">
             <div>Importa da CSV</div>
             <div style="font-size:11px;font-weight:400;opacity:0.85">Carica i dati da un file CSV</div>
@@ -10707,12 +10708,12 @@ function closeMobExtra(){
 <div class="modal" id="modal-aci" onclick="closeOnBg(event,'modal-aci')">
   <div class="modal-box" style="max-width:580px">
     <div class="card-head">
-      <span class="card-title">🚗 <span class="acc">Tariffario ACI 2026</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5Z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg> <span class="acc">Tariffario ACI 2026</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-aci')">&#x2715;</button>
     </div>
     <div class="modal-body" style="padding:24px 26px">
       <div style="background:var(--bluebg);border:1px solid var(--blue);border-radius:10px;padding:14px 18px;margin-bottom:20px">
-        <div style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:6px">ℹ️ Tabelle ACI 2026</div>
+        <div style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:6px">Tabelle ACI 2026</div>
         <div style="font-size:12px;color:var(--navy);line-height:1.6">
           Le tariffe ACI variano per ogni marca, modello, cilindrata e tipo di carburante.<br>
           Pubblicate annualmente sulla <strong>Gazzetta Ufficiale n.297 del 23/12/2025</strong>.<br>
@@ -10722,7 +10723,7 @@ function closeMobExtra(){
       <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid var(--border)">Scarica Tabelle Ufficiali ACI 2026</div>
       <div style="display:flex;gap:10px;margin-bottom:20px">
         <button id="btn-aggiorna-aci" onclick="aggiornaACIOnline()" style="display:flex;align-items:center;gap:10px;padding:14px 24px;background:linear-gradient(135deg,var(--gold),var(--goldl));border:none;border-radius:10px;color:var(--navy);font-family:Lato,sans-serif;font-size:13px;font-weight:700;cursor:pointer">
-          🔄 Aggiorna Tabella ACI
+          Aggiorna Tabella ACI
         </button>
       </div>
       <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid var(--border)">Carica Tariffario Personalizzato</div>
@@ -10753,7 +10754,7 @@ function closeMobExtra(){
       <div style="display:flex;align-items:center;gap:10px">
         <input type="file" id="aci-upload" accept=".xlsx,.xls,.csv,.pdf" style="display:none" multiple onchange="caricaTariffario(this)"/>
         <button class="btn-p" onclick="document.getElementById('aci-upload').click()">
-          📂 Carica Tariffario (Excel, CSV o PDF — anche più file)
+          Carica Tariffario (Excel, CSV o PDF — anche più file)
         </button>
         <span id="aci-upload-status" style="font-size:12px;color:var(--gray)"></span>
       </div>
@@ -10766,7 +10767,7 @@ function closeMobExtra(){
 <div class="modal" id="modal-settings" onclick="closeOnBg(event,'modal-settings')">
   <div class="modal-box" style="max-width:560px">
     <div class="card-head">
-      <span class="card-title">⚙️ <span class="acc">Impostazioni</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg> <span class="acc">Impostazioni</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-settings')">✕</button>
     </div>
     <div class="modal-body" style="padding:26px">
@@ -10786,7 +10787,7 @@ function closeMobExtra(){
           </div>
           <div style="flex:1">
             <input type="file" id="set-logo-file" accept="image/*" style="display:none" onchange="caricaLogo(this)"/>
-            <button class="btn-p" onclick="document.getElementById('set-logo-file').click()" style="margin-bottom:8px;font-size:12px">📁 Carica Logo</button>
+            <button class="btn-p" onclick="document.getElementById('set-logo-file').click()" style="margin-bottom:8px;font-size:12px">Carica Logo</button>
             <button class="btn-s" onclick="rimuoviLogo()" style="font-size:12px;margin-left:8px">✕ Rimuovi</button>
             <div style="font-size:11px;color:var(--gray);margin-top:6px">PNG, JPG, SVG — verrà mostrato nell'header al posto del cerchio dorato</div>
           </div>
@@ -10923,7 +10924,7 @@ function closeMobExtra(){
 <div class="modal" id="modal-mov" onclick="closeOnBg(event,'modal-mov')">
   <div class="modal-box" style="max-width:460px">
     <div class="card-head">
-      <span class="card-title" id="mov-title">💵 <span class="acc">Nuovo Movimento</span></span>
+      <span class="card-title" id="mov-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> <span class="acc">Nuovo Movimento</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-mov')">✕</button>
     </div>
     <div class="modal-body" style="padding:24px 26px">
@@ -10948,7 +10949,7 @@ function closeMobExtra(){
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-mov')">Annulla</button>
-      <button class="btn-p" onclick="salvaMovimento()">💾 Salva</button>
+      <button class="btn-p" onclick="salvaMovimento()">Salva</button>
     </div>
   </div>
 </div>
@@ -10957,7 +10958,7 @@ function closeMobExtra(){
 <div class="modal" id="modal-esporta-comp" onclick="closeOnBg(event,'modal-esporta-comp')">
   <div class="modal-box" style="max-width:520px">
     <div class="card-head">
-      <span class="card-title">📤 <span class="acc">Esporta Componenti</span></span>
+      <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg> <span class="acc">Esporta Componenti</span></span>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeModal('modal-esporta-comp')">✕</button>
     </div>
     <div class="modal-body" style="padding:24px 26px">
@@ -10984,7 +10985,7 @@ function closeMobExtra(){
     </div>
     <div class="form-act">
       <button class="btn-s" onclick="closeModal('modal-esporta-comp')">Annulla</button>
-      <button class="btn-p" onclick="esportaComponentiXlsx()">📥 Scarica</button>
+      <button class="btn-p" onclick="esportaComponentiXlsx()">Scarica</button>
     </div>
   </div>
 </div>
@@ -10994,7 +10995,7 @@ function closeMobExtra(){
   <div class="modal-box" style="max-width:560px;max-height:90vh;display:flex;flex-direction:column">
     <div class="card-head" style="flex-shrink:0">
       <div>
-        <span class="card-title">📋 <span class="acc">Registro Presenze</span></span>
+        <span class="card-title"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> <span class="acc">Registro Presenze</span></span>
         <div id="modal-pres-subtitle" style="font-size:11px;color:rgba(255,255,255,.6);margin-top:3px"></div>
       </div>
       <button class="btn-s" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="chiudiPanPresenze()">✕</button>
@@ -11002,13 +11003,13 @@ function closeMobExtra(){
     <div style="padding:10px 16px;background:var(--cream);border-bottom:1px solid var(--border);display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;align-items:center">
       <input type="date" class="inp" id="modal-pres-data" style="width:148px;font-size:12px;padding:5px 8px"/>
       <input type="text" class="inp" id="modal-pres-desc" placeholder="Descrizione prova" style="flex:1;min-width:130px;font-size:12px;padding:5px 8px"/>
-      <button onclick="setTuttiRadio('P')" class="btn-s" style="font-size:11px">✅ Tutti presenti</button>
-      <button onclick="setTuttiRadio('A')" class="btn-s" style="font-size:11px">❌ Tutti assenti</button>
+      <button onclick="setTuttiRadio('P')" class="btn-s" style="font-size:11px">Tutti presenti</button>
+      <button onclick="setTuttiRadio('A')" class="btn-s" style="font-size:11px">Tutti assenti</button>
     </div>
     <div id="modal-pres-body" style="overflow-y:auto;flex:1;padding:0"></div>
     <div style="padding:14px 18px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--cream);flex-shrink:0">
       <button class="btn-s" onclick="chiudiPanPresenze()">Annulla</button>
-      <button class="btn-p" onclick="salvaPanPresenze()">💾 Salva</button>
+      <button class="btn-p" onclick="salvaPanPresenze()">Salva</button>
     </div>
   </div>
 </div>
@@ -11031,7 +11032,7 @@ function controlloNuoveFatture(){
     if(typeof utenteCorrente==='undefined'||!utenteCorrente||typeof fatture==='undefined')return;
     const n=Object.values(fatture||{}).reduce((a,l)=>a+((l||[]).length),0);
     if(_fattBase===null||haScrittura){_fattBase=n;return;}
-    if(n>_fattBase)toast('📥 '+(n-_fattBase)+(n-_fattBase===1?' nuova fattura arrivata':' nuove fatture arrivate'),'ok');
+    if(n>_fattBase)toast(''+(n-_fattBase)+(n-_fattBase===1?' nuova fattura arrivata':' nuove fatture arrivate'),'ok');
     _fattBase=n;
   }catch(e){}
 }
@@ -11122,7 +11123,7 @@ function avviaServiziDrive(){
 }
 function mostraBannerOffline(on){
   let b=document.getElementById('banner-offline');
-  if(!b){ b=document.createElement('div'); b.id='banner-offline'; b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:8000;background:#b91c1c;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:700;display:none'; b.textContent='⚠️ Sincronizzazione assente: sola lettura. Appena Drive torna raggiungibile potrai di nuovo modificare.'; document.body.appendChild(b); }
+  if(!b){ b=document.createElement('div'); b.id='banner-offline'; b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:8000;background:#b91c1c;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:700;display:none'; b.textContent='Sincronizzazione assente: sola lettura. Appena Drive torna raggiungibile potrai di nuovo modificare.'; document.body.appendChild(b); }
   b.style.display = on ? 'block' : 'none';
 }
 function vaiOffline(){
@@ -11151,7 +11152,7 @@ async function verificaAggiornamentoDrive(){
       await segnalaOnline();
       const sonoLettore = (typeof haScrittura!=='undefined') ? !haScrittura : true;
       if(f && f.modifiedTime !== driveFileModTime && sonoLettore && !_inSospeso){
-        aggiornaSyncStatus('🔄 Aggiornamento…');
+        aggiornaSyncStatus('Aggiornamento…');
         await caricaDatiLeggero();
         aggiornaSyncStatus('');
       } else if(window._rerenderPendente && sonoLettore){ rirenderizzaSezioneAttiva(); }
@@ -11271,7 +11272,7 @@ async function salvaSuDrive(silenzioso){
         <div id="login-err" style="min-height:18px;font-size:12px;color:#b91c1c;margin-bottom:8px"></div>
         <button class="btn-p" id="login-btn" style="width:100%;padding:12px" onclick="eseguiLogin()">Accedi</button>
         <div id="login-bio-wrap" style="display:none;margin-top:12px;text-align:center">
-          <button class="btn-s" id="login-bio-btn" style="width:100%;padding:11px;font-weight:700" onclick="accediConBiometria()">🔒 Accedi con impronta / volto (<span id="login-bio-nome"></span>)</button>
+          <button class="btn-s" id="login-bio-btn" style="width:100%;padding:11px;font-weight:700" onclick="accediConBiometria()">Accedi con impronta / volto (<span id="login-bio-nome"></span>)</button>
           <button onclick="disattivaBiometria()" style="margin-top:6px;background:none;border:none;color:#6b7280;font-size:11px;cursor:pointer;text-decoration:underline">Disattiva su questo dispositivo</button>
         </div>
       </div>
@@ -11279,7 +11280,7 @@ async function salvaSuDrive(silenzioso){
         <p style="font-size:13px;color:#4b5563;margin:0 0 14px">Per usare l'app serve il collegamento a Google Drive. Premi Sincronizza e accedi con l'account Google della banda.</p>
         <input class="inp" id="sync-pass" type="password" autocomplete="off" style="display:none"/>
         <div id="sync-err" style="min-height:18px;font-size:12px;color:#b91c1c;margin-bottom:8px"></div>
-        <button class="btn-p" id="login-sync-btn" style="width:100%;padding:12px" onclick="sincronizzaLogin()">☁️ Sincronizza con Google Drive</button>
+        <button class="btn-p" id="login-sync-btn" style="width:100%;padding:12px" onclick="sincronizzaLogin()">Sincronizza con Google Drive</button>
       </div>
       <div id="login-sync" style="font-size:11px;color:#6b7280;text-align:center;margin-top:12px"></div>
     </div>
@@ -11290,7 +11291,7 @@ const _navSet=(i,d)=>{const a=document.querySelectorAll('#header-nav .nav-btn')[
 /* ═════════ LOGIN / UTENTI / PERMESSI ═════════ */
 const UTENTI_KEY='banda_utenti';
 const UTENTI_FILE='utenti_banda.json';
-const SEZIONI_APP=[['dashboard','📊 Dashboard'],['componenti','🎷 Componenti'],['servizi','🎼 Servizi'],['quote','💰 Quote'],['rimborsi','🚗 Rimborsi'],['finanze','💵 Finanze'],['divise','👔 Divise'],['presenze','📋 Presenze'],['modulistica','📁 Modulistica'],['partiture','🎵 Partiture']];
+const SEZIONI_APP=[['dashboard','Dashboard'],['componenti','Componenti'],['servizi','Servizi'],['quote','Quote'],['rimborsi','Rimborsi'],['finanze','Finanze'],['divise','Divise'],['presenze','Presenze'],['modulistica','Modulistica'],['partiture','Partiture']];
 let utentiDB={versione:1,utenti:[]};
 let utenteCorrente=null;
 let _loginDrivePending=false;
@@ -11394,7 +11395,7 @@ async function scaricaUtentiDrive(){
       utenteCorrente=agg;
     }
     return true;
-  }catch(e){console.warn('Sync utenti:',e);window._ultimoErroreDrive=String((e&&e.message)||e);aggiornaStatoLogin('⚠️ Sincronizzazione utenti non riuscita');return false;}
+  }catch(e){console.warn('Sync utenti:',e);window._ultimoErroreDrive=String((e&&e.message)||e);aggiornaStatoLogin('Sincronizzazione utenti non riuscita');return false;}
 }
 async function salvaUtentiDrive(){
   salvaUtentiLocali();
@@ -11406,7 +11407,7 @@ async function salvaUtentiDrive(){
 function aggiornaStatoLogin(msg){
   const el=document.getElementById('login-sync');if(!el)return;
   if(msg){el.textContent=msg;return;}
-  el.textContent=gDriveToken?('☁️ Google Drive collegato'+(_utentiSyncOra?' · utenti sincronizzati alle '+_utentiSyncOra.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'')):'';
+  el.textContent=gDriveToken?('Google Drive collegato'+(_utentiSyncOra?' · utenti sincronizzati alle '+_utentiSyncOra.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'')):'';
 }
 let _pwSync=null;
 const verificaAdminPw=async(pw,db)=>{for(const u of db.utenti.filter(x=>x.ruolo==='admin'&&x.attivo!==false)){if(await verificaPw(u,pw))return true;}return false;};
@@ -11519,7 +11520,7 @@ async function _completaLogin(u,pw){
   document.getElementById('login-overlay').style.display='none';
   avviaHeartbeatLock();
   applicaPermessi();
-  if(u.pwDefault&&u.ruolo==='admin')toast('Password admin predefinita: cambiala con il pulsante 🔑','warn');
+  if(u.pwDefault&&u.ruolo==='admin')toast('Password admin predefinita: cambiala con il pulsante ','warn');
   else if(pw) setTimeout(()=>proponiBiometria(u),800);
 }
 /* ═════ Accesso con dati biometrici (impronta / volto / Windows Hello / Touch ID) ═════
@@ -11603,7 +11604,7 @@ async function proponiBiometria(u){
     o=document.createElement('div');o.id='bio-proposta';
     o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(15,24,48,.55);display:flex;align-items:center;justify-content:center;padding:20px';
     o.innerHTML='<div style="background:#fff;border-radius:18px;max-width:360px;width:100%;padding:24px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.4);font-family:Lato,system-ui,sans-serif">'
-      +'<div style="font-size:40px;margin-bottom:6px">🔒</div>'
+      +'<div style="font-size:40px;margin-bottom:6px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>'
       +'<div style="font-size:16px;font-weight:800;color:#16213e;margin-bottom:8px">Accesso con impronta o volto</div>'
       +'<div style="font-size:13px;color:#4b5563;margin-bottom:18px">Vuoi accedere ai prossimi avvii su questo dispositivo con impronta, volto o Windows Hello, senza scrivere la password?</div>'
       +'<button class="btn-p" id="bio-si" style="width:100%;padding:11px;margin-bottom:8px">Attiva</button>'
@@ -11670,8 +11671,8 @@ function aggiornaBannerLettura(){
   }
   const chi=(_lockInfo&&_lockInfo.nome)?_lockInfo.nome:'un altro utente';
   b.textContent=(_lockInfo&&utenteCorrente&&_lockInfo.utenteId===utenteCorrente.id)
-    ? '🔒 Sei collegato anche da un altro dispositivo, che sta modificando — qui sei in sola lettura finché non esci da lì'
-    : '🔒 '+chi+' sta eseguendo modifiche — sei in sola lettura fino a quando non esce';
+    ? 'Sei collegato anche da un altro dispositivo, che sta modificando — qui sei in sola lettura finché non esci da lì'
+    : ''+chi+' sta eseguendo modifiche — sei in sola lettura fino a quando non esce';
   b.style.display='';
 }
 setInterval(()=>{try{aggiornaBannerLettura();}catch(e){}},2000);
@@ -11681,7 +11682,7 @@ function aggiornaChipUtente(tabId){
   if(!utenteCorrente){c.textContent='';return;}
   const tab=tabId||((document.querySelector('.tab.active')||{id:''}).id.replace(/^tab-/,''));
   const inAttesa=!haScrittura&&_devoCompetere();
-  c.textContent='👤 '+utenteCorrente.nome+(isAdmin()?' (admin)':'')+(permessoSez(tab)==='view'?' · 👁 sola lettura':'')+(inAttesa&&_lockInfo?' — sta modificando '+_lockInfo.nome:'');
+  c.textContent=''+utenteCorrente.nome+(isAdmin()?' (admin)':'')+(permessoSez(tab)==='view'?' · sola lettura':'')+(inAttesa&&_lockInfo?' — sta modificando '+_lockInfo.nome:'');
 }
 function applicaPermessi(mantieniTab){
   const adm=isAdmin();
@@ -11775,8 +11776,8 @@ async function cambiaStatoScrittura(holder,info,silenzioso){
   if(!utenteCorrente)return;
   if(holder){
     if(eraLettore&&!_inSospeso){try{await caricaDatiLeggero();}catch(e){}}  // prima di scrivere si caricano le ultime modifiche
-    if(!silenzioso)toast('✏️ Ora puoi modificare');
-  }else toast('👁 Sola lettura: '+((info&&info.nome)||'un altro utente')+' sta modificando','warn');
+    if(!silenzioso)toast('Ora puoi modificare');
+  }else toast('Sola lettura: '+((info&&info.nome)||'un altro utente')+' sta modificando','warn');
   applicaPermessi(true);
 }
 async function aggiornaLock(primoAccesso){
@@ -11902,11 +11903,11 @@ window.salvaImpostazioni=async function(){ if(permessoImp()!=='edit')return toas
 
 /* ── Cambio password personale ── */
 function apriCambioPassword(){
-  _creaModale('modal-mia-pw','🔑 <span class="acc">Cambia password</span>','420px',`
+  _creaModale('modal-mia-pw','<span class="acc">Cambia password</span>','420px',`
     <div style="margin-bottom:12px"><label class="lbl">Password attuale</label><input class="inp" id="pw-old" type="password"/></div>
     <div style="margin-bottom:12px"><label class="lbl">Nuova password (min. 8 caratteri)</label><input class="inp" id="pw-new" type="password"/></div>
     <div style="margin-bottom:6px"><label class="lbl">Ripeti nuova password</label><input class="inp" id="pw-new2" type="password"/></div>`,
-    `<button class="btn-s" onclick="closeModal('modal-mia-pw')">Annulla</button><button class="btn-p" onclick="salvaMiaPassword()">💾 Salva</button>`);
+    `<button class="btn-s" onclick="closeModal('modal-mia-pw')">Annulla</button><button class="btn-p" onclick="salvaMiaPassword()">Salva</button>`);
   openModal('modal-mia-pw');
 }
 async function salvaMiaPassword(){
@@ -11930,8 +11931,8 @@ function _creaModale(id,titolo,maxw,corpo,azioni){
 let _utEditId=null;
 function apriGestioneUtenti(){
   if(!isAdmin())return;
-  _creaModale('modal-utenti','👥 <span class="acc">Gestione utenti</span>','860px','<div id="ut-body"></div>',
-    `<button class="btn-s" onclick="mostraChiaveAuto()" style="margin-right:auto">🔑 Chiave accesso automatico</button><button class="btn-s" onclick="apriBotTelegram()">🤖 Bot Telegram</button><button class="btn-s" onclick="closeModal('modal-utenti')">Chiudi</button>`);
+  _creaModale('modal-utenti','<span class="acc">Gestione utenti</span>','860px','<div id="ut-body"></div>',
+    `<button class="btn-s" onclick="mostraChiaveAuto()" style="margin-right:auto">Chiave accesso automatico</button><button class="btn-s" onclick="apriBotTelegram()">Bot Telegram</button><button class="btn-s" onclick="closeModal('modal-utenti')">Chiudi</button>`);
   _utEditId=null;renderUtenti();openModal('modal-utenti');
 }
 function mostraChiaveAuto(){
@@ -11944,9 +11945,9 @@ function mostraChiaveAuto(){
     }
     return;
   }
-  _creaModale('modal-chiave','🔑 <span class="acc">Chiave di accesso automatico</span>','560px',
+  _creaModale('modal-chiave','<span class="acc">Chiave di accesso automatico</span>','560px',
     `<p style="font-size:13px;color:var(--gray);margin-bottom:10px;line-height:1.5">Con questa chiave l'app si collega da sola a Google Drive, senza la schermata di accesso Google. Deve essere stata ottenuta accedendo con l'<b>account Google dedicato alla banda</b>. Consegnala solo a chi prepara l'app e non condividerla con altri.</p><textarea id="chiave-auto" class="inp" rows="4" readonly style="font-family:monospace;font-size:11px;word-break:break-all">${gDriveToken.refresh_token}</textarea>`,
-    `<button class="btn-s" onclick="closeModal('modal-chiave')">Chiudi</button><button class="btn-p" onclick="copiaChiaveAuto()">📋 Copia</button>`);
+    `<button class="btn-s" onclick="closeModal('modal-chiave')">Chiudi</button><button class="btn-p" onclick="copiaChiaveAuto()">Copia</button>`);
   openModal('modal-chiave');
 }
 function copiaChiaveAuto(){
@@ -11974,12 +11975,12 @@ async function apriBotTelegram(){
   let cfg=null;
   try{await refreshTokenIfNeeded();cfg=await _tgLeggi();}catch(e){return toast('Impossibile leggere da Drive','err');}
   const righe=cfg&&cfg.utenti?Object.keys(cfg.utenti).map(k=>k+' = '+cfg.utenti[k]).join('\n'):'';
-  _creaModale('modal-tg','🤖 <span class="acc">Bot Telegram</span>','560px',
+  _creaModale('modal-tg','<span class="acc">Bot Telegram</span>','560px',
     `<p style="font-size:13px;color:var(--gray);margin-bottom:10px;line-height:1.5">Password richiesta dal bot per salvare le presenze delle prove: ${cfg&&cfg.pwdHash?'<b>attualmente impostata</b>':'<b>non ancora impostata</b>'}. Lasciala vuota per non cambiarla.</p>
      <label class="lbl">Nuova password</label>
      <input class="inp" id="tg-pwd" type="password" autocomplete="new-password" placeholder="${cfg&&cfg.pwdHash?'(invariata)':'scegli una password'}" style="margin-bottom:12px">
      <p style="font-size:12px;color:var(--gray);margin-top:6px;line-height:1.5">Chi può usare il bot e cosa può fare si decide da <b>Gestione utenti</b>: inserisci l'<b>ID Telegram</b> dentro ogni utente. Il bot rispetta gli stessi permessi dell'app (sezione nascosta = "Utente non abilitato"). Chi scrive al bot senza essere registrato riceve il proprio ID da comunicarti.</p>`,
-    `<button class="btn-s" onclick="closeModal('modal-tg')">Chiudi</button><button class="btn-p" onclick="salvaBotTelegram()">💾 Salva</button>`);
+    `<button class="btn-s" onclick="closeModal('modal-tg')">Chiudi</button><button class="btn-p" onclick="salvaBotTelegram()">Salva</button>`);
   openModal('modal-tg');
 }
 async function salvaBotTelegram(){
@@ -12007,8 +12008,8 @@ function renderUtenti(){
     <td style="padding:9px 8px">${u.ruolo==='admin'?'Amministratore':'Utente'}</td>
     <td style="padding:9px 8px">${u.attivo===false?'<span style="color:#b91c1c">Disattivato</span>':'Attivo'}</td>
     <td style="padding:9px 8px;text-align:right;white-space:nowrap">
-      <button class="btn-s" onclick="modificaUtente('${u.id}')">✏️ Modifica</button>
-      ${u.id!==utenteCorrente.id?`<button class="btn-s" style="margin-left:6px;color:#b91c1c;border-color:#b91c1c" onclick="eliminaUtente('${u.id}')">🗑</button>`:''}
+      <button class="btn-s" onclick="modificaUtente('${u.id}')">Modifica</button>
+      ${u.id!==utenteCorrente.id?`<button class="btn-s" style="margin-left:6px;color:#b91c1c;border-color:#b91c1c" onclick="eliminaUtente('${u.id}')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>`:''}
     </td></tr>`).join('');
   let form='';
   if(_utEditId!==null){
@@ -12033,9 +12034,9 @@ function renderUtenti(){
             <span><button class="btn-s" onclick="presetPermessi('none')">Tutto nascosto</button> <button class="btn-s" onclick="presetPermessi('view')">Tutto in lettura</button> <button class="btn-s" onclick="presetPermessi('edit')">Tutto modificabile</button></span>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${griglia}</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;margin-top:8px"><span style="font-size:12px;font-weight:700">⚙️ Impostazioni</span><select class="inp" id="ut-imp" style="width:auto;padding:5px 8px"><option value="none" ${(u.impostazioni||'none')==='none'?'selected':''}>Nascosto</option><option value="view" ${u.impostazioni==='view'?'selected':''}>Sola lettura</option><option value="edit" ${u.impostazioni==='edit'?'selected':''}>Modifica</option></select></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;margin-top:8px"><span style="font-size:12px;font-weight:700">Impostazioni</span><select class="inp" id="ut-imp" style="width:auto;padding:5px 8px"><option value="none" ${(u.impostazioni||'none')==='none'?'selected':''}>Nascosto</option><option value="view" ${u.impostazioni==='view'?'selected':''}>Sola lettura</option><option value="edit" ${u.impostazioni==='edit'?'selected':''}>Modifica</option></select></div>
         </div>
-        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button class="btn-s" onclick="_utEditId=null;renderUtenti()">Annulla</button><button class="btn-p" onclick="salvaUtente()">💾 Salva utente</button></div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button class="btn-s" onclick="_utEditId=null;renderUtenti()">Annulla</button><button class="btn-p" onclick="salvaUtente()">Salva utente</button></div>
       </div>`;
     }
   }
