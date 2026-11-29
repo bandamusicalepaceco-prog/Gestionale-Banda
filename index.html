@@ -9600,7 +9600,7 @@ function renderFatture(){
           const bg=sel?'var(--bluebg)':f.quietanzata?'#f0fdf4':i%2===0?'#fff':'#f9f7f2';
           return `<tr onclick="selFattura(${f.id})" style="cursor:pointer;background:${bg}">
             <td style="text-align:center;color:var(--gray)">${i+1}</td>
-            <td style="font-weight:600">${esc(f.fornitore||'—')}</td>
+            <td style="font-weight:600">${esc(f.fornitore||'—')}${f.pec?' <span title="Importata automaticamente dalla PEC" style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:var(--bluebg);color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.3px;vertical-align:1px">PEC</span>':''}</td>
             <td>${esc(f.numero||'—')}</td>
             <td>${f.data?f.data.split('-').reverse().join('/'):'—'}</td>
             <td style="text-align:right;font-weight:700;color:${f.quietanzata?'var(--green)':'var(--navy)'}">€ ${Number(f.importo||0).toFixed(2)}</td>
@@ -9675,7 +9675,7 @@ function salvaFattura(){
     const obj={fornitore,numero,data:dataVal,importo,quietanzata};
     if(mod && fattSelId){
       const idx=fatture[anno].findIndex(x=>x.id===fattSelId);
-      if(idx>=0) fatture[anno][idx]={...obj,id:fattSelId};
+      if(idx>=0) fatture[anno][idx]={...obj,id:fattSelId,...(fatture[anno][idx].pec?{pec:true}:{})};
       fattSelId=null;
     } else {
       fatture[anno].push({...obj,id:Date.now()});
